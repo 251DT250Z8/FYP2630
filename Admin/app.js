@@ -67,7 +67,7 @@ window.renderAdminInquiries = () => {
     const tbody = document.getElementById('admin-inquiries-tbody');
     if (!tbody) return;
     if (!localInquiries || localInquiries.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="padding: 1.5rem; color: var(--text-muted);">No customer inquiries yet.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center" style="padding: 1.5rem; color: var(--text-muted);">No customer inquiries yet.</td></tr>';
         return;
     }
     tbody.innerHTML = localInquiries.map(inq => {
@@ -76,7 +76,6 @@ window.renderAdminInquiries = () => {
         const isEnded = st === 'Ended';
         return `<tr>
             <td><strong>${escapeHtml(inq.name)}</strong><br><small style="color: var(--text-muted);">${escapeHtml(inq.email)}</small></td>
-            <td style="max-width: 340px; white-space: normal; font-size: 0.9rem;">${escapeHtml(inq.message)}</td>
             <td style="font-size: 0.85rem; color: var(--text-muted);">${escapeHtml(formatOrderDate(inq.created_at))}</td>
             <td><span class="badge ${badgeCls}">${escapeHtml(st)}</span></td>
             <td>
@@ -299,8 +298,21 @@ window.openAddAdminModal = () => {
     if (getEffectiveAdminRole() !== 'admin') {
         return window.showToast('Only administrators can create Admin / Staff accounts.', 'error');
     }
+    const passEl = document.getElementById('add-admin-pass');
+    const toggleEl = document.getElementById('add-admin-pass-toggle');
+    if (passEl) passEl.type = 'password';
+    if (toggleEl) toggleEl.textContent = 'Show';
     const modal = document.getElementById('add-admin-modal');
     if (modal) modal.style.display = 'flex';
+};
+
+window.toggleAddAdminPass = () => {
+    const passEl = document.getElementById('add-admin-pass');
+    const toggleEl = document.getElementById('add-admin-pass-toggle');
+    if (!passEl || !toggleEl) return;
+    const isHidden = passEl.type === 'password';
+    passEl.type = isHidden ? 'text' : 'password';
+    toggleEl.textContent = isHidden ? 'Hide' : 'Show';
 };
 
 let isAddingAdminStaff = false;
@@ -449,11 +461,18 @@ const validateProductFields = (price, stock) => {
 
 window.handleProductImageFile = (event, mode) => {
     const file = event.target.files && event.target.files[0];
+    const statusEl = document.getElementById(`${mode}-prod-file-status`);
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) {
         window.showToast('Selected image exceeds 10MB limit.', 'error');
         event.target.value = '';
+        if (statusEl) statusEl.textContent = '';
         return;
+    }
+    pendingProductImage[mode] = { loading: true, data: null, filename: file.name };
+    if (statusEl) {
+        statusEl.textContent = 'Processing image...';
+        statusEl.style.color = 'var(--text-muted)';
     }
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -462,7 +481,7 @@ window.handleProductImageFile = (event, mode) => {
         img.onload = () => {
             try {
                 const canvas = document.createElement('canvas');
-                const maxDim = 800;
+                const maxDim = 700;
                 let { width, height } = img;
                 if (width > maxDim || height > maxDim) {
                     if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
@@ -474,21 +493,57 @@ window.handleProductImageFile = (event, mode) => {
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, width, height);
                 ctx.drawImage(img, 0, 0, width, height);
-                const compressedData = canvas.toDataURL('image/jpeg', 0.85);
-                pendingProductImage[mode] = { data: compressedData, filename: file.name };
+
+                let compressedData = canvas.toDataURL('image/jpeg', 0.82);
+                for (const q of [0.68, 0.52, 0.38]) {
+                    if (compressedData.length <= 550000) break;
+                    compressedData = canvas.toDataURL('image/jpeg', q);
+                }
+                if (compressedData.length > 750000) {
+                    pendingProductImage[mode] = null;
+                    event.target.value = '';
+                    if (statusEl) {
+                        statusEl.textContent = 'Image is still too large after compression. Please use a smaller image.';
+                        statusEl.style.color = 'var(--danger)';
+                    }
+                    return window.showToast('Image too large for database sync. Please choose a smaller image.', 'error');
+                }
+                pendingProductImage[mode] = { loading: false, data: compressedData, filename: file.name };
                 const previewEl = document.getElementById(`${mode}-prod-preview`);
                 if (previewEl) previewEl.src = compressedData;
+                const kb = Math.round((compressedData.length * 3) / 4 / 1024);
+                if (statusEl) {
+                    statusEl.textContent = `✅ Ready to save (${kb} KB)`;
+                    statusEl.style.color = '#059669';
+                }
             } catch (err) {
-                pendingProductImage[mode] = { data: rawData, filename: file.name };
-                const previewEl = document.getElementById(`${mode}-prod-preview`);
-                if (previewEl) previewEl.src = rawData;
+                if (rawData && rawData.length <= 750000) {
+                    pendingProductImage[mode] = { loading: false, data: rawData, filename: file.name };
+                    const previewEl = document.getElementById(`${mode}-prod-preview`);
+                    if (previewEl) previewEl.src = rawData;
+                    if (statusEl) {
+                        statusEl.textContent = '✅ Ready to save';
+                        statusEl.style.color = '#059669';
+                    }
+                } else {
+                    pendingProductImage[mode] = null;
+                    if (statusEl) statusEl.textContent = '';
+                    window.showToast('Could not process image file.', 'error');
+                }
             }
         };
         img.onerror = () => {
+            pendingProductImage[mode] = null;
             window.showToast('Unable to decode selected image file.', 'error');
             event.target.value = '';
+            if (statusEl) statusEl.textContent = '';
         };
         img.src = rawData;
+    };
+    reader.onerror = () => {
+        pendingProductImage[mode] = null;
+        window.showToast('Failed to read selected file.', 'error');
+        if (statusEl) statusEl.textContent = '';
     };
     reader.readAsDataURL(file);
 };
@@ -499,6 +554,8 @@ window.resetAddProductModalState = () => {
     if (prev) prev.src = PLACEHOLDER_IMAGE;
     const fileInput = document.getElementById('add-prod-file');
     if (fileInput) fileInput.value = '';
+    const statusEl = document.getElementById('add-prod-file-status');
+    if (statusEl) statusEl.textContent = '';
 };
 
 window.handleProductImageUrlInput = (mode) => {
@@ -577,6 +634,7 @@ window.openEditProductModal = (id) => {
 
     pendingProductImage.edit = null;
     if (document.getElementById('edit-prod-file')) document.getElementById('edit-prod-file').value = '';
+    if (document.getElementById('edit-prod-file-status')) document.getElementById('edit-prod-file-status').textContent = '';
     const imgInput = document.getElementById('edit-prod-image');
     if (imgInput) {
         if (p.image && p.image.startsWith('data:image')) {
@@ -601,6 +659,7 @@ let isSavingProductEdit = false;
 window.saveProductEdit = async (event) => {
     event.preventDefault();
     if (isSavingProductEdit) return;
+    if (pendingProductImage.edit?.loading) return window.showToast('Image is still processing, please wait a moment.', 'error');
     const id = String(document.getElementById('edit-prod-id').value);
     const price = parseFloat(document.getElementById('edit-prod-price').value);
     const stock = parseInt(document.getElementById('edit-prod-stock').value, 10);
@@ -654,6 +713,7 @@ let isAddingProduct = false;
 window.adminAddProduct = async (e) => {
     e.preventDefault();
     if (isAddingProduct) return;
+    if (pendingProductImage.add?.loading) return window.showToast('Image is still processing, please wait a moment.', 'error');
     const price = parseFloat(document.getElementById('add-prod-price').value);
     const stock = parseInt(document.getElementById('add-prod-stock').value, 10);
     const err = validateProductFields(price, stock);

@@ -90,7 +90,10 @@
                     <input type="text" id="add-prod-image" placeholder="https://images.unsplash.com/..." oninput="window.handleProductImageUrlInput('add')">
                     <div class="preview-row">
                         <img id="add-prod-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" class="img-preview-thumb" onerror="window.handleImageError(this)">
-                        <input type="file" id="add-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'add')">
+                        <div style="flex: 1;">
+                            <input type="file" id="add-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'add')">
+                            <small id="add-prod-file-status" style="display: block; margin-top: 0.25rem; color: var(--text-muted);"></small>
+                        </div>
                     </div>
                 </div>
                 <div class="form-group">
@@ -135,7 +138,10 @@
                     <input type="text" id="edit-prod-image" placeholder="e.g. https://..." oninput="window.handleProductImageUrlInput('edit')">
                     <div class="preview-row">
                         <img id="edit-prod-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" class="img-preview-thumb" onerror="window.handleImageError(this)">
-                        <input type="file" id="edit-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'edit')">
+                        <div style="flex: 1;">
+                            <input type="file" id="edit-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'edit')">
+                            <small id="edit-prod-file-status" style="display: block; margin-top: 0.25rem; color: var(--text-muted);"></small>
+                        </div>
                     </div>
                 </div>
                 <div class="form-group">
