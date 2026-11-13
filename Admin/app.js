@@ -266,12 +266,15 @@ window.renderAdminUsers = () => {
             let actionControl = '';
 
             if (isAdminUser) {
-                roleControl = `
-                    <select onchange="window.updateUserRole('${u.id}', '${acctType}', this.value)" style="padding: 0.2rem; font-weight: 500;" ${isSelf ? 'disabled title="You cannot change your own active admin role"' : ''}>
-                        <option value="customer" ${userRole === 'customer' ? 'selected' : ''}>Customer</option>
-                        <option value="staff" ${userRole === 'staff' ? 'selected' : ''}>Staff</option>
-                        <option value="admin" ${userRole === 'admin' ? 'selected' : ''}>Admin</option>
-                    </select>`;
+                if (acctType === 'admsta') {
+                    roleControl = `
+                        <select onchange="window.updateUserRole('${u.id}', '${acctType}', this.value)" style="padding: 0.2rem; font-weight: 500;" ${isSelf ? 'disabled title="You cannot change your own active admin role"' : ''}>
+                            <option value="staff" ${userRole === 'staff' ? 'selected' : ''}>Staff</option>
+                            <option value="admin" ${userRole === 'admin' ? 'selected' : ''}>Admin</option>
+                        </select>`;
+                } else {
+                    roleControl = `<span class="badge badge-success">Customer</span>`;
+                }
                 actionControl = isSelf
                     ? '<span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Active Session</span>'
                     : `<button class="btn btn-danger" style="padding: 0.2rem 0.5rem;" onclick="window.deleteUser('${u.id}', '${acctType}')">Del</button>`;

@@ -100,18 +100,15 @@ try {
         case 'updateUserRole':
             $authAdmin = requireAdmin($pdo, $input);
             $targetId = $input['id'] ?? null;
-            $sourceTable = (isset($input['account_type']) && $input['account_type'] === 'admsta') ? 'admsta' : 'users';
-            // If account_type wasn't sent explicitly, detect safely when role stays in admsta vs users
-            if (!isset($input['account_type'])) {
-                $chkAdm = $pdo->prepare("SELECT id FROM admsta WHERE id = ?");
-                $chkAdm->execute([$targetId]);
-                $chkUsr = $pdo->prepare("SELECT id FROM users WHERE id = ?");
-                $chkUsr->execute([$targetId]);
-                if ($chkAdm->rowCount() > 0 && $chkUsr->rowCount() === 0) $sourceTable = 'admsta';
-            }
+            $sourceTable = (isset($input['account_type']) && $input['account_type'] === 'users') ? 'users' : 'admsta';
             $roleName = strtolower(trim($input['role'] ?? ''));
-            if (!in_array($roleName, ['admin', 'staff', 'customer'], true)) {
-                echo json_encode(["success" => false, "error" => "Invalid role specified."]);
+
+            if ($sourceTable !== 'admsta') {
+                echo json_encode(["success" => false, "error" => "Registered customer roles are fixed as Customer."]);
+                break;
+            }
+            if (!in_array($roleName, ['admin', 'staff'], true)) {
+                echo json_encode(["success" => false, "error" => "Admin & Staff roles can only be switched between Staff and Admin."]);
                 break;
             }
             $authTable = ($authAdmin['account_type'] ?? 'admsta');
@@ -120,15 +117,15 @@ try {
                 break;
             }
 
-            $chk = $pdo->prepare("SELECT * FROM $sourceTable WHERE id = ?");
+            $chk = $pdo->prepare("SELECT id, role FROM admsta WHERE id = ?");
             $chk->execute([$targetId]);
             $row = $chk->fetch(PDO::FETCH_ASSOC);
             if (!$row) {
-                echo json_encode(["success" => false, "error" => "Account not found."]);
+                echo json_encode(["success" => false, "error" => "Admin/Staff account not found."]);
                 break;
             }
-            $curRole = strtolower($row['role'] ?? ($sourceTable === 'admsta' ? 'staff' : 'customer'));
-            if ($sourceTable === 'admsta' && $curRole === 'admin' && $roleName !== 'admin') {
+            $curRole = strtolower($row['role'] ?? 'staff');
+            if ($curRole === 'admin' && $roleName !== 'admin') {
                 $admCount = (int)$pdo->query("SELECT COUNT(*) FROM admsta WHERE LOWER(role) = 'admin'")->fetchColumn();
                 if ($admCount <= 1) {
                     echo json_encode(["success" => false, "error" => "Cannot demote the last admin account."]);
@@ -136,40 +133,8 @@ try {
                 }
             }
 
-            $destTable = ($roleName === 'customer') ? 'users' : 'admsta';
-            if ($sourceTable === $destTable) {
-                $pdo->prepare("UPDATE $sourceTable SET role = ? WHERE id = ?")->execute([$roleName, $targetId]);
-                echo json_encode(["success" => true]);
-            } else {
-                $pdo->beginTransaction();
-                try {
-                    if ($destTable === 'admsta') {
-                        $ins = $pdo->prepare("INSERT INTO admsta (email, password, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                        $ins->execute([
-                            $row['email'], $row['password'], $roleName, $row['firstName'] ?? '', $row['lastName'] ?? '',
-                            $row['phoneExt'] ?: '+60', $row['phone'] ?? null, $row['add1'] ?? null,
-                            $row['city'] ?? '', $row['state'] ?? '', $row['zip'] ?? '', $row['country'] ?: 'Malaysia'
-                        ]);
-                        $pdo->prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                        $pdo->prepare("UPDATE comments SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                        $pdo->prepare("UPDATE inquiries SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                        $pdo->prepare("DELETE FROM users WHERE id = ?")->execute([$targetId]);
-                    } else {
-                        $ins = $pdo->prepare("INSERT INTO users (email, password, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country) VALUES (?, ?, 'customer', ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                        $ins->execute([
-                            $row['email'], $row['password'], $row['firstName'] ?? '', $row['lastName'] ?? '',
-                            $row['phoneExt'] ?: '+60', $row['phone'] ?? null, $row['add1'] ?? null,
-                            $row['city'] ?? '', $row['state'] ?? '', $row['zip'] ?? '', $row['country'] ?: 'Malaysia'
-                        ]);
-                        $pdo->prepare("DELETE FROM admsta WHERE id = ?")->execute([$targetId]);
-                    }
-                    $pdo->commit();
-                    echo json_encode(["success" => true]);
-                } catch (Exception $txEx) {
-                    if ($pdo->inTransaction()) $pdo->rollBack();
-                    echo json_encode(["success" => false, "error" => $txEx->getMessage()]);
-                }
-            }
+            $pdo->prepare("UPDATE admsta SET role = ? WHERE id = ?")->execute([$roleName, $targetId]);
+            echo json_encode(["success" => true]);
             break;
 
         case 'deleteUser':
