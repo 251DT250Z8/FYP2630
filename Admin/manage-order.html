@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .orders-toolbar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+        .order-search-box { min-width: 260px; flex: 1; max-width: 340px; }
+        .orders-table { min-width: 100%; }
+        .orders-table th, .orders-table td { padding: 0.8rem 0.65rem; font-size: 0.86rem; }
+        .modal-card-wide { max-width: 680px; max-height: 90vh; overflow-y: auto; }
+        .modal-close-icon { position: absolute; top: 1rem; right: 1.25rem; cursor: pointer; font-size: 1.5rem; color: var(--text-muted); line-height: 1; }
+        .modal-close-icon:hover { color: var(--secondary); }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section">
+            <h1 style="margin-bottom: 0.25rem;">Manage Orders &amp; Delivery Shipments</h1>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Pack customer orders, assign courier tracking numbers, and fulfill nationwide deliveries.</p>
+
+            <div class="orders-toolbar">
+                <div id="order-status-filter-tabs" class="order-status-tabs" style="margin-bottom: 0;">
+                    <button type="button" class="order-tab-btn active" data-status="" onclick="window.filterOrdersByStatus('')">All Orders</button>
+                    <button type="button" class="order-tab-btn" data-status="Processing" onclick="window.filterOrdersByStatus('Processing')">⏳ Processing</button>
+                    <button type="button" class="order-tab-btn" data-status="Shipped" onclick="window.filterOrdersByStatus('Shipped')">🚚 Shipped</button>
+                    <button type="button" class="order-tab-btn" data-status="Delivered" onclick="window.filterOrdersByStatus('Delivered')">✅ Delivered</button>
+                    <button type="button" class="order-tab-btn" data-status="Cancelled" onclick="window.filterOrdersByStatus('Cancelled')">✕ Cancelled</button>
+                </div>
+
+                <div class="order-search-box">
+                    <input type="text" id="order-search-input" class="modern-input" placeholder="🔍 Search Order ID, Tracking, Name..." oninput="window.renderAdminOrders()">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer &amp; Contact</th>
+                            <th>Courier &amp; Destination</th>
+                            <th>Items &amp; Total</th>
+                            <th>Status</th>
+                            <th>Fulfillment Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="order-details-modal" class="modal-overlay">
+        <div class="modal-content modal-card-wide">
+            <span class="modal-close-icon" onclick="document.getElementById('order-details-modal').style.display='none'">&times;</span>
+            <h2 style="margin-bottom: 1rem;">Order Packing &amp; Courier Dispatch</h2>
+            <div id="order-details-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initAdminPage();
+            window.renderAdminOrders();
+
+            const modal = document.getElementById('order-details-modal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.style.display = 'none';
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.style.display === 'flex') {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

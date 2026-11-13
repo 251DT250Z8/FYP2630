@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Customers - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-lead { color: var(--text-muted); margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section">
+            <h1 style="margin-bottom: 0.25rem;">Manage Registered Customers</h1>
+            <p class="section-lead">Review customer accounts stored in MySQL or update member permissions (Admin access required for role changes).</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-customers-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initAdminPage();
+            window.renderAdminUsers();
+        });
+    </script>
+</body>
+</html>

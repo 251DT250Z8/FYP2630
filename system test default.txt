@@ -1,0 +1,26 @@
+system test default
+
+admin
+email: admin@reptilestore.com
+password: admin123
+
+staff
+email: staff@reptilestore.com
+password: staff123
+
+customer
+email: customer@reptilestore.com
+password: password123
+
+--- Legacy Accounts ---
+admin (system)
+email: admin@system.com
+password: admin123
+
+customer (example)
+email: customer@example.com
+password: password123
+
+customer (test)
+email: test@gmail.com
+password: Test123

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-heading { text-align: center; margin-bottom: 1.5rem; }
+        .section-heading-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; }
+        .quick-cats-wrap { margin-bottom: 3rem; }
+        .featured-wrap { margin-bottom: 3rem; }
+        .features-grid { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="hero-banner">
+            <div class="hero-badge">✨ Playtime Perfected Since 2026</div>
+            <h1>Fun, Safe &amp; Durable Pet Toys</h1>
+            <p>Malaysia's premier pet toy store featuring vet-approved rubber chews, interactive puzzle feeders, catnip wands, and fetch essentials delivered to your doorstep.</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn">Shop All Pet Toys ➔</a>
+                <a href="about.html" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+
+        <section class="quick-cats-wrap">
+            <h2 class="section-heading">Explore by Toy Category</h2>
+            <div class="quick-cat-grid">
+                <a href="products.html?cat=chew" class="quick-cat-card">
+                    <span class="cat-icon">🦴</span>
+                    <div class="quick-cat-name">Chew &amp; Teething</div>
+                    <div class="quick-cat-sub">Heavy rubber &amp; dental bones</div>
+                </a>
+                <a href="products.html?cat=plush" class="quick-cat-card">
+                    <span class="cat-icon">🦆</span>
+                    <div class="quick-cat-name">Plush &amp; Squeaky</div>
+                    <div class="quick-cat-sub">Crinkle friends &amp; cuddlers</div>
+                </a>
+                <a href="products.html?cat=puzzle" class="quick-cat-card">
+                    <span class="cat-icon">🧩</span>
+                    <div class="quick-cat-name">Interactive Puzzles</div>
+                    <div class="quick-cat-sub">Slow feeders &amp; brain mats</div>
+                </a>
+                <a href="products.html?cat=wand" class="quick-cat-card">
+                    <span class="cat-icon">🪶</span>
+                    <div class="quick-cat-name">Cat Wands &amp; Lasers</div>
+                    <div class="quick-cat-sub">Feather chasers &amp; tunnels</div>
+                </a>
+                <a href="products.html?cat=fetch" class="quick-cat-card">
+                    <span class="cat-icon">🎾</span>
+                    <div class="quick-cat-name">Balls &amp; Fetch Ropes</div>
+                    <div class="quick-cat-sub">Outdoor discs &amp; cotton tugs</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="page-section featured-wrap">
+            <div class="section-heading-row">
+                <div>
+                    <h2 class="mb-0">Featured Best Sellers</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 0;">Hand-picked toys loved by dogs, cats, and happy pet parents.</p>
+                </div>
+                <a href="products.html" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">View Full Catalog ➔</a>
+            </div>
+            <div id="home-featured-grid" class="grid-3">
+                <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 2rem;">Loading featured toys...</p>
+            </div>
+        </section>
+
+        <div class="grid-3 features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>Pet-Safe Materials</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Every toy uses BPA-free rubber, organic catnip, or double-stitched non-toxic fabrics tested for safe everyday chewing and play.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚚</span>
+                <h3>Free Shipping RM80+</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Fast nationwide Malaysia delivery with live tracking numbers. Enjoy complimentary courier shipping on orders RM80 and above.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🐾</span>
+                <h3>Curated Play Guides</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0;">Each item includes durability ratings, wash instructions, and smart toy pairing suggestions matched to your pet's energy level.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initGuestPage();
+            window.initHomeFeaturedPage();
+        });
+    </script>
+</body>
+</html>

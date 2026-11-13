@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-box { max-width: 500px; margin: 2rem auto; }
+        .pw-wrapper { position: relative; }
+        .pw-input { padding-right: 4rem !important; }
+        .pw-toggle { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 0.85rem; color: var(--primary); font-weight: 700; }
+        .name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .auth-footer-link { margin-top: 1.5rem; font-size: 0.92rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section auth-box">
+            <h1 class="text-center" style="margin-bottom: 0.25rem;">Create Customer Account</h1>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">Join PetToy Store to track deliveries, save your cart, and leave reviews.</p>
+
+            <form onsubmit="window.handleRegister(event)">
+                <div class="name-grid">
+                    <div class="form-group">
+                        <label for="reg-fname">First Name</label>
+                        <input type="text" id="reg-fname" placeholder="First Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-lname">Last Name <small style="color:var(--text-muted); font-weight:400;">(Optional)</small></label>
+                        <input type="text" id="reg-lname" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-pass">Password</label>
+                    <div class="pw-wrapper">
+                        <input type="password" id="reg-pass" class="pw-input" placeholder="Create a password (min 6 chars)" minlength="6" oninput="window.checkRegisterPasswordMatch()" required>
+                        <span class="pw-toggle" onclick="window.togglePassword('reg-pass', this)">Show</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm-pass">Confirm Password</label>
+                    <div class="pw-wrapper">
+                        <input type="password" id="reg-confirm-pass" class="pw-input" placeholder="Re-enter password" minlength="6" oninput="window.checkRegisterPasswordMatch()" required>
+                        <span class="pw-toggle" onclick="window.togglePassword('reg-confirm-pass', this)">Show</span>
+                    </div>
+                    <small id="reg-password-match-msg" style="display: block; margin-top: 0.35rem; font-weight: 600;"></small>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">Create Account ➔</button>
+            </form>
+
+            <p class="text-center auth-footer-link">
+                Already have an account? <a href="login.html" style="font-weight: 700;">Login here</a>
+            </p>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initGuestPage();
+        });
+    </script>
+</body>
+</html>

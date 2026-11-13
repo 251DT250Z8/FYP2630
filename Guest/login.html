@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-box { max-width: 450px; margin: 2rem auto; }
+        .pw-wrapper { position: relative; }
+        .pw-input { padding-right: 4rem !important; }
+        .pw-toggle { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 0.85rem; color: var(--primary); font-weight: 700; }
+        .auth-footer-link { margin-top: 1.5rem; font-size: 0.92rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section auth-box">
+            <h1 class="text-center" style="margin-bottom: 0.25rem;">Account Login</h1>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">Sign in as a Customer, Staff, or Admin to access your portal.</p>
+
+            <form onsubmit="window.handleUnifiedLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <div class="pw-wrapper">
+                        <input type="password" id="login-pass" class="pw-input" placeholder="Enter your password" required>
+                        <span class="pw-toggle" onclick="window.togglePassword('login-pass', this)">Show</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">Login ➔</button>
+            </form>
+
+            <p class="text-center auth-footer-link">
+                Don't have an account? <a href="register.html" style="font-weight: 700;">Register as a Customer</a>
+            </p>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initGuestPage();
+        });
+    </script>
+</body>
+</html>

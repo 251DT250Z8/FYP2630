@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cat-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.5fr); gap: 2rem; align-items: start; margin-top: 1.5rem; }
+        .cat-form-card { background: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 1.5rem; }
+        .cat-table { min-width: 100%; }
+        @media (max-width: 768px) {
+            .cat-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section">
+            <h1 style="margin-bottom: 0.25rem;">Manage Categories</h1>
+            <p style="color: var(--text-muted); margin-bottom: 0;">Organize pet toy categories and review how many items belong to each shelf.</p>
+
+            <div class="cat-layout">
+                <div class="cat-form-card">
+                    <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Add New Category</h2>
+                    <form onsubmit="window.adminAddCategory(event)">
+                        <div class="form-group">
+                            <label for="new-cat-name">Category Name</label>
+                            <input type="text" id="new-cat-name" placeholder="e.g. Small Pet Chew Toys" required>
+                        </div>
+                        <button type="submit" class="btn">Add Category</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Category List</h2>
+                    <div class="table-responsive">
+                        <table class="cat-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Count</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-category-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initAdminPage();
+            window.renderAdminCategories();
+        });
+    </script>
+</body>
+</html>

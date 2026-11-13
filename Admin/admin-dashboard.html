@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PetToy Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dash-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        .quick-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .stats-wrap { margin-bottom: 2rem; }
+        .stat-label { font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .section-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <header></header>
+
+    <main class="main-content">
+        <div class="page-section">
+            <div class="dash-top">
+                <div>
+                    <h1 style="margin-bottom: 0.25rem;">Admin &amp; Staff Dashboard</h1>
+                    <p style="margin-bottom: 0; color: var(--text-muted);">Live operational summary synced directly with MySQL.</p>
+                </div>
+                <div class="quick-links">
+                    <a href="manage-product.html" class="btn btn-outline">🧸 Products</a>
+                    <a href="manage-order.html" class="btn">📦 Dispatch Orders</a>
+                </div>
+            </div>
+
+            <div class="grid-2 stats-wrap">
+                <div class="stat-card">
+                    <div class="stat-label">Today's Revenue</div>
+                    <div id="admin-total-sales" class="stat-number">RM0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Pending / Shipped Orders</div>
+                    <div id="admin-total-orders" class="stat-number">0</div>
+                </div>
+            </div>
+
+            <h2 style="font-size: 1.25rem; margin-bottom: 0.25rem;">Low Stock Alerts (&le; 5 Units Left)</h2>
+            <p class="section-sub">Restock popular pet toys early so customer orders stay uninterrupted.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-low-stock-tbody"></tbody>
+                </table>
+            </div>
+
+            <h2 style="font-size: 1.25rem; margin-top: 2.25rem; margin-bottom: 0.25rem;">Customer Support Inquiries</h2>
+            <p class="section-sub">Review contact form messages submitted by shoppers and update their status in MySQL.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sender</th>
+                            <th>Message</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-inquiries-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="admin-chat-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 560px;">
+            <span class="modal-close-icon" onclick="window.closeAdminChatModal()">&times;</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; padding-right: 1.5rem;">
+                <div>
+                    <h2 id="admin-chat-title" style="margin: 0; font-size: 1.2rem;">Customer Support Chat</h2>
+                    <small id="admin-chat-subtitle" style="color: var(--text-muted);"></small>
+                </div>
+                <span id="admin-chat-status-badge" class="badge badge-warning">Unsolved</span>
+            </div>
+            <div id="admin-chat-messages" class="chat-messages"></div>
+            <form id="admin-chat-form" class="chat-input-bar" onsubmit="window.sendAdminChatReply(event)">
+                <input type="text" id="admin-chat-input" placeholder="Write a reply to the customer..." style="flex: 1;" required>
+                <button type="submit" id="admin-chat-send-btn" class="btn">Send Reply</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <footer></footer>
+
+    <script src="../app.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await window.initAdminPage();
+            window.initAdminDashboard();
+        });
+    </script>
+</body>
+</html>
