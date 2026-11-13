@@ -1,48 +1,18 @@
-PetToy Store - System Test & Database Reference (pettoystore)
-===============================================================
+system test default
 
---- Admin & Staff Accounts (table: admsta) ---
-[ID 4] Admin
+admin
 email: admin@system.com
 password: admin123
-role: admin
-phone: +60 12 3456 7894
-address: Alor Gajah, Melaka 75000, Malaysia
 
-(No staff accounts currently in admsta; create via Admin -> Admins & Staff -> + Add Admin / Staff)
+staff
+(none in database)
 
---- Customer Accounts (table: users) ---
-[ID 5] Test Customer
+customer
 email: customer@example.com
-password: password123 (hashed in DB)
-role: customer
-country: Malaysia
+password: password123
 
-[ID 6] Test Customer
 email: test@gmail.com
-password: Test123 (hashed in DB)
-role: customer
-country: Malaysia
+password: Test123
 
-[ID 11] John Adersen
 email: john@gmail.com
-password: (user-set password, hashed in DB)
-role: customer
-country: Malaysia
-
---- Live Database Summary (pettoystore) ---
-admsta: 1
-users: 3
-categories: 5
-  - 1: Chew & Teething Toys
-  - 2: Plush & Squeaky Toys
-  - 3: Interactive & Puzzle Toys
-  - 4: Cat Wands & Feather Chasers
-  - 5: Balls, Ropes & Fetch Toys
-products: 23 (IDs 1..23, including #23 Chew Gum - RM99.00, Stock 10)
-orders: 2
-  - #9 (user_id 11, John Adersen, RM95.40, Status: Delivered, Tracking: JT-MY-51556166)
-  - #12 (user_id 18, E2E Test, RM37.68, Status: Shipped, Tracking: JT-MY-AF8D226E)
-comments: 4
-inquiries: 1 (#7, Test Customer - customer@example.com, Status: Replying)
-inquiry_messages: 2
+password: (user-set password)
