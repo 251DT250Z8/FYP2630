@@ -1,13 +1,13 @@
 -- ============================================================================
--- DATABASE EXPORT: `pettoystore` (PetToy Store Malaysia)
+-- DATABASE EXPORT: `fyp_ai` (PetToy Store Malaysia)
 -- Fully Normalized Relational Schema & Seed Data for phpMyAdmin
 -- Generated: 2026-11-09 07:54:39
 -- ============================================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE DATABASE IF NOT EXISTS `pettoystore` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `pettoystore`;
+CREATE DATABASE IF NOT EXISTS `fyp_ai` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `fyp_ai`;
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `admsta` (Administrators & Staff Only)
