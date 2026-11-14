@@ -462,17 +462,21 @@ const validateProductFields = (price, stock) => {
     return null;
 };
 
-window.handleProductImageFile = (event, mode) => {
-    const file = event.target.files && event.target.files[0];
+const processProductImageFile = (file, mode, fileInputEl = null) => {
     const statusEl = document.getElementById(`${mode}-prod-file-status`);
     if (!file) return;
+    if (!file.type || !file.type.startsWith('image/')) {
+        window.showToast('Please select a valid image file (PNG, JPG, WebP, GIF).', 'error');
+        if (fileInputEl) fileInputEl.value = '';
+        return;
+    }
     if (file.size > 10 * 1024 * 1024) {
         window.showToast('Selected image exceeds 10MB limit.', 'error');
-        event.target.value = '';
+        if (fileInputEl) fileInputEl.value = '';
         if (statusEl) statusEl.textContent = '';
         return;
     }
-    pendingProductImage[mode] = { loading: true, data: null, filename: file.name };
+    pendingProductImage[mode] = { loading: true, data: null, filename: file.name || 'pasted-image' };
     if (statusEl) {
         statusEl.textContent = 'Processing image...';
         statusEl.style.color = 'var(--text-muted)';
@@ -493,35 +497,50 @@ window.handleProductImageFile = (event, mode) => {
                 canvas.width = width;
                 canvas.height = height;
                 const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, width, height);
+
+                const mayHaveAlpha = /image\/(png|webp|gif)/i.test(file.type);
+                let outMime = mayHaveAlpha ? 'image/webp' : 'image/jpeg';
+                if (!mayHaveAlpha) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, width, height);
+                }
                 ctx.drawImage(img, 0, 0, width, height);
 
-                let compressedData = canvas.toDataURL('image/jpeg', 0.82);
+                let compressedData = canvas.toDataURL(outMime, 0.84);
+                // Fallback to JPEG with white background if browser doesn't support WebP encoding
+                if (outMime === 'image/webp' && !compressedData.startsWith('data:image/webp')) {
+                    outMime = 'image/jpeg';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    compressedData = canvas.toDataURL(outMime, 0.82);
+                }
                 for (const q of [0.68, 0.52, 0.38]) {
                     if (compressedData.length <= 550000) break;
-                    compressedData = canvas.toDataURL('image/jpeg', q);
+                    compressedData = canvas.toDataURL(outMime, q);
                 }
                 if (compressedData.length > 750000) {
                     pendingProductImage[mode] = null;
-                    event.target.value = '';
+                    if (fileInputEl) fileInputEl.value = '';
                     if (statusEl) {
                         statusEl.textContent = 'Image is still too large after compression. Please use a smaller image.';
                         statusEl.style.color = 'var(--danger)';
                     }
                     return window.showToast('Image too large for database sync. Please choose a smaller image.', 'error');
                 }
-                pendingProductImage[mode] = { loading: false, data: compressedData, filename: file.name };
+                pendingProductImage[mode] = { loading: false, data: compressedData, filename: file.name || 'image' };
                 const previewEl = document.getElementById(`${mode}-prod-preview`);
                 if (previewEl) previewEl.src = compressedData;
+                const urlInput = document.getElementById(`${mode}-prod-image`);
+                if (urlInput && !urlInput.value) urlInput.placeholder = '(Uploaded image ready to sync to MySQL)';
                 const kb = Math.round((compressedData.length * 3) / 4 / 1024);
                 if (statusEl) {
-                    statusEl.textContent = `✅ Ready to save (${kb} KB)`;
+                    statusEl.textContent = `✅ Ready to save (${kb} KB · ${outMime === 'image/webp' ? 'WebP' : 'JPEG'})`;
                     statusEl.style.color = '#059669';
                 }
             } catch (err) {
                 if (rawData && rawData.length <= 750000) {
-                    pendingProductImage[mode] = { loading: false, data: rawData, filename: file.name };
+                    pendingProductImage[mode] = { loading: false, data: rawData, filename: file.name || 'image' };
                     const previewEl = document.getElementById(`${mode}-prod-preview`);
                     if (previewEl) previewEl.src = rawData;
                     if (statusEl) {
@@ -538,7 +557,7 @@ window.handleProductImageFile = (event, mode) => {
         img.onerror = () => {
             pendingProductImage[mode] = null;
             window.showToast('Unable to decode selected image file.', 'error');
-            event.target.value = '';
+            if (fileInputEl) fileInputEl.value = '';
             if (statusEl) statusEl.textContent = '';
         };
         img.src = rawData;
@@ -550,6 +569,64 @@ window.handleProductImageFile = (event, mode) => {
     };
     reader.readAsDataURL(file);
 };
+
+window.handleProductImageFile = (event, mode) => {
+    const file = event.target.files && event.target.files[0];
+    if (file) processProductImageFile(file, mode, event.target);
+};
+
+window.handleProductDropzoneDrag = (event, mode, isOver) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const dz = document.getElementById(`${mode}-prod-dropzone`);
+    if (dz) dz.classList.toggle('drag-over', isOver);
+};
+
+window.handleProductDropzoneDrop = (event, mode) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const dz = document.getElementById(`${mode}-prod-dropzone`);
+    if (dz) dz.classList.remove('drag-over');
+    const file = event.dataTransfer?.files?.[0];
+    if (file) processProductImageFile(file, mode, document.getElementById(`${mode}-prod-file`));
+};
+
+window.clearProductImage = (mode) => {
+    pendingProductImage[mode] = mode === 'edit' ? { cleared: true, data: '' } : null;
+    const fileInput = document.getElementById(`${mode}-prod-file`);
+    if (fileInput) fileInput.value = '';
+    const urlInput = document.getElementById(`${mode}-prod-image`);
+    if (urlInput) {
+        urlInput.value = '';
+        urlInput.placeholder = 'https://images.unsplash.com/...';
+    }
+    const previewEl = document.getElementById(`${mode}-prod-preview`);
+    if (previewEl) previewEl.src = PLACEHOLDER_IMAGE;
+    const statusEl = document.getElementById(`${mode}-prod-file-status`);
+    if (statusEl) {
+        statusEl.textContent = mode === 'edit' ? 'Image cleared (click Update Product to save).' : '';
+        statusEl.style.color = 'var(--text-muted)';
+    }
+};
+
+document.addEventListener('paste', (event) => {
+    const addOpen = document.getElementById('add-product-modal')?.style.display === 'flex';
+    const editOpen = document.getElementById('edit-product-modal')?.style.display === 'flex';
+    const mode = editOpen ? 'edit' : (addOpen ? 'add' : null);
+    if (!mode) return;
+    const items = event.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+            const file = item.getAsFile();
+            if (file) {
+                event.preventDefault();
+                processProductImageFile(file, mode, document.getElementById(`${mode}-prod-file`));
+                break;
+            }
+        }
+    }
+});
 
 window.resetAddProductModalState = () => {
     pendingProductImage.add = null;
@@ -675,6 +752,8 @@ window.saveProductEdit = async (event) => {
     let finalImageUrl = document.getElementById('edit-prod-image')?.value.trim() || '';
     if (pendingProductImage.edit?.data) {
         finalImageUrl = pendingProductImage.edit.data;
+    } else if (pendingProductImage.edit?.cleared && !finalImageUrl) {
+        finalImageUrl = '';
     } else if (!finalImageUrl) {
         finalImageUrl = localProducts.find(x => String(x.id) === id)?.image || '';
     }

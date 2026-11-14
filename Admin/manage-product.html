@@ -15,7 +15,11 @@
         .modal-close-icon:hover { color: var(--secondary); }
         .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .preview-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
-        .img-preview-thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-light); }
+        .img-preview-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-light); flex-shrink: 0; }
+        .upload-dropzone { flex: 1; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 0.75rem 1rem; background: #f8fafc; cursor: pointer; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; gap: 0.25rem; }
+        .upload-dropzone:hover, .upload-dropzone.drag-over { border-color: var(--primary); background: #ecfdf5; }
+        .upload-dropzone-title { font-size: 0.88rem; font-weight: 700; color: var(--secondary); }
+        .upload-dropzone-hint { font-size: 0.76rem; color: var(--text-muted); }
         .modal-footer-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1rem; }
     </style>
 </head>
@@ -86,14 +90,17 @@
                     <input type="number" id="add-prod-stock" min="0" placeholder="20" required>
                 </div>
                 <div class="form-group">
-                    <label for="add-prod-image">Product Image URL (or upload file below)</label>
+                    <label for="add-prod-image">Product Image URL (or drag, drop, paste, or click to upload)</label>
                     <input type="text" id="add-prod-image" placeholder="https://images.unsplash.com/..." oninput="window.handleProductImageUrlInput('add')">
                     <div class="preview-row">
                         <img id="add-prod-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" class="img-preview-thumb" onerror="window.handleImageError(this)">
-                        <div style="flex: 1;">
-                            <input type="file" id="add-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'add')">
-                            <small id="add-prod-file-status" style="display: block; margin-top: 0.25rem; color: var(--text-muted);"></small>
+                        <div class="upload-dropzone" id="add-prod-dropzone" onclick="document.getElementById('add-prod-file').click()" ondragover="window.handleProductDropzoneDrag(event, 'add', true)" ondragleave="window.handleProductDropzoneDrag(event, 'add', false)" ondrop="window.handleProductDropzoneDrop(event, 'add')">
+                            <span class="upload-dropzone-title">📁 Click or Drag &amp; Drop Image Here</span>
+                            <span class="upload-dropzone-hint">Supports PNG, JPG, WebP, GIF · Or press Ctrl+V to paste</span>
+                            <input type="file" id="add-prod-file" accept="image/*" style="display: none;" onchange="window.handleProductImageFile(event, 'add')">
+                            <small id="add-prod-file-status" style="display: block; margin-top: 0.2rem; color: var(--text-muted);"></small>
                         </div>
+                        <button type="button" class="btn btn-outline" style="padding: 0.45rem 0.7rem; font-size: 0.8rem;" onclick="window.clearProductImage('add')" title="Clear image">Clear</button>
                     </div>
                 </div>
                 <div class="form-group">
@@ -134,14 +141,17 @@
                     <input type="number" id="edit-prod-stock" min="0" required>
                 </div>
                 <div class="form-group">
-                    <label for="edit-prod-image">Product Image URL (or upload replacement)</label>
+                    <label for="edit-prod-image">Product Image URL (or drag, drop, paste, or click to upload replacement)</label>
                     <input type="text" id="edit-prod-image" placeholder="e.g. https://..." oninput="window.handleProductImageUrlInput('edit')">
                     <div class="preview-row">
                         <img id="edit-prod-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview" class="img-preview-thumb" onerror="window.handleImageError(this)">
-                        <div style="flex: 1;">
-                            <input type="file" id="edit-prod-file" accept="image/*" onchange="window.handleProductImageFile(event, 'edit')">
-                            <small id="edit-prod-file-status" style="display: block; margin-top: 0.25rem; color: var(--text-muted);"></small>
+                        <div class="upload-dropzone" id="edit-prod-dropzone" onclick="document.getElementById('edit-prod-file').click()" ondragover="window.handleProductDropzoneDrag(event, 'edit', true)" ondragleave="window.handleProductDropzoneDrag(event, 'edit', false)" ondrop="window.handleProductDropzoneDrop(event, 'edit')">
+                            <span class="upload-dropzone-title">📁 Click or Drag &amp; Drop Replacement Image</span>
+                            <span class="upload-dropzone-hint">Supports PNG, JPG, WebP, GIF · Or press Ctrl+V to paste</span>
+                            <input type="file" id="edit-prod-file" accept="image/*" style="display: none;" onchange="window.handleProductImageFile(event, 'edit')">
+                            <small id="edit-prod-file-status" style="display: block; margin-top: 0.2rem; color: var(--text-muted);"></small>
                         </div>
+                        <button type="button" class="btn btn-outline" style="padding: 0.45rem 0.7rem; font-size: 0.8rem;" onclick="window.clearProductImage('edit')" title="Clear image">Clear</button>
                     </div>
                 </div>
                 <div class="form-group">
