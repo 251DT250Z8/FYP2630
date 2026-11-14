@@ -15,9 +15,12 @@ const renderAdminNav = () => {
         ? `<li><a href="javascript:void(0)" onclick="window.handleLogout('../Guest/index.html')" style="color: #fca5a5;">Logout</a></li>`
         : `<li><a href="../Guest/login.html" class="btn" style="padding: 0.45rem 1.2rem;">Login</a></li>`;
 
+    const lowStockCount = localProducts.filter(p => (parseInt(p.stock, 10) || 0) <= 5).length;
+    const lowStockBadge = lowStockCount > 0 ? `<span class="nav-alert-badge" title="${lowStockCount} low-stock item(s)">${lowStockCount}</span>` : '';
+
     const navItemsHtml = `
         <li><a href="admin-dashboard.html">Dashboard</a></li>
-        <li><a href="manage-product.html">Products</a></li>
+        <li><a href="manage-product.html" style="display:inline-flex; align-items:center;">Products ${lowStockBadge}</a></li>
         <li><a href="manage-order.html">Orders</a></li>
         <li><a href="manage-member.html">Customers</a></li>
         <li><a href="manage-category.html">Categories</a></li>
@@ -37,10 +40,16 @@ const renderAdminNav = () => {
 
 window.initAdminPage = async () => {
     await syncAuthFromServer();
+    if (getEffectiveAdminRole() === 'customer') {
+        window.location.href = '../Customer/dashboard.html';
+        return;
+    }
     renderAdminNav();
     await fetchStoreData({ fetchCart: false });
     renderAdminNav();
 };
+
+let adminDashboardPollTimer = null;
 
 // --- ADMIN DASHBOARD & LOW STOCK ALERT ---
 window.initAdminDashboard = () => {
@@ -61,6 +70,15 @@ window.initAdminDashboard = () => {
     if (document.getElementById('admin-total-orders')) document.getElementById('admin-total-orders').innerText = activeCount;
     window.renderAdminLowStock();
     window.renderAdminInquiries();
+
+    if (!adminDashboardPollTimer && document.getElementById('admin-inquiries-tbody')) {
+        adminDashboardPollTimer = setInterval(async () => {
+            if (!sessionStorage.getItem('loggedInUserId')) return;
+            await fetchStoreData({ fetchCart: false });
+            renderAdminNav();
+            window.initAdminDashboard();
+        }, 10000);
+    }
 };
 
 window.renderAdminInquiries = () => {

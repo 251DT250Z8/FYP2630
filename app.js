@@ -18,8 +18,10 @@ let userCart = [];
 
 window.configureCategoryApi = (folderName) => {
     activeCategoryFolder = folderName;
+    const match = window.location.pathname.match(/\/([^/]+)\/(?:Guest|Customer|Admin)\//i);
+    const projectFolder = match ? match[1] : 'FYP_AI';
     API_URL = isFileProtocol
-        ? `http://localhost/Coding/FYP/${folderName}/api.php`
+        ? `http://localhost/Coding/${projectFolder}/${folderName}/api.php`
         : 'api.php';
 };
 

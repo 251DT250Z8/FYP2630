@@ -2,6 +2,15 @@
 define('PETTOY_SUB_API', true);
 require_once __DIR__ . '/../api.php';
 
+function requireCustomer($pdo, $input) {
+    $authUser = requireAuth($pdo, $input);
+    if (($authUser['account_type'] ?? 'users') !== 'users') {
+        echo json_encode(["success" => false, "error" => "Customer account required."]);
+        exit();
+    }
+    return $authUser;
+}
+
 try {
     if (handleSharedApiAction($pdo, $action, $input)) {
         exit();
@@ -13,7 +22,7 @@ try {
             break;
 
         case 'getCart':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             $stmt = $pdo->prepare("SELECT cart FROM users WHERE id = ?");
             $stmt->execute([$authUser['id']]);
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -21,7 +30,7 @@ try {
             break;
 
         case 'updateCart':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             $cartItems = is_array($input['cart'] ?? null) ? $input['cart'] : [];
             $stmt = $pdo->prepare("UPDATE users SET cart = ? WHERE id = ?");
             $stmt->execute([json_encode($cartItems), $authUser['id']]);
@@ -29,7 +38,7 @@ try {
             break;
 
         case 'addOrder':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             $o = $input['order'] ?? [];
             $items = $o['items'] ?? [];
 
@@ -142,7 +151,7 @@ try {
             break;
 
         case 'addComment':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             $c = $input['comment'] ?? [];
             $prodId = intval($c['product_id'] ?? 0);
             $title = trim($c['title'] ?? '');
@@ -171,11 +180,7 @@ try {
             break;
 
         case 'confirmDelivery':
-            $authUser = requireAuth($pdo, $input);
-            if (($authUser['account_type'] ?? 'users') !== 'users') {
-                echo json_encode(["success" => false, "error" => "Customer account required."]);
-                break;
-            }
+            $authUser = requireCustomer($pdo, $input);
             $orderId = intval($input['order_id'] ?? ($input['id'] ?? 0));
             if ($orderId <= 0) {
                 echo json_encode(["success" => false, "error" => "Invalid order ID."]);
@@ -196,8 +201,54 @@ try {
             echo json_encode(["success" => true, "status" => "Delivered"]);
             break;
 
+        case 'cancelOrder':
+            $authUser = requireCustomer($pdo, $input);
+            $orderId = intval($input['order_id'] ?? ($input['id'] ?? 0));
+            if ($orderId <= 0) {
+                echo json_encode(["success" => false, "error" => "Invalid order ID."]);
+                break;
+            }
+            $pdo->beginTransaction();
+            try {
+                $stmt = $pdo->prepare("SELECT id, user_id, status, items FROM orders WHERE id = ? FOR UPDATE");
+                $stmt->execute([$orderId]);
+                $ord = $stmt->fetch(PDO::FETCH_ASSOC);
+                if (!$ord || (string)$ord['user_id'] !== (string)$authUser['id']) {
+                    throw new Exception("Order not found.");
+                }
+                if (strcasecmp(trim((string)$ord['status']), 'Processing') !== 0) {
+                    throw new Exception("Only Processing orders can be cancelled.");
+                }
+
+                $oiStmt = $pdo->prepare("SELECT product_id, quantity FROM order_items WHERE order_id = ?");
+                $oiStmt->execute([$orderId]);
+                $restored = false;
+                $incStmt = $pdo->prepare("UPDATE products SET stock = stock + ? WHERE id = ?");
+                foreach ($oiStmt->fetchAll(PDO::FETCH_ASSOC) as $oi) {
+                    $incStmt->execute([intval($oi['quantity']), intval($oi['product_id'])]);
+                    $restored = true;
+                }
+                if (!$restored && !empty($ord['items'])) {
+                    $decoded = is_string($ord['items']) ? json_decode($ord['items'], true) : $ord['items'];
+                    if (is_array($decoded)) {
+                        foreach ($decoded as $it) {
+                            $pid = intval($it['id'] ?? 0);
+                            $qty = intval($it['quantity'] ?? 0);
+                            if ($pid > 0 && $qty > 0) $incStmt->execute([$qty, $pid]);
+                        }
+                    }
+                }
+                $pdo->prepare("UPDATE orders SET status = 'Cancelled' WHERE id = ?")->execute([$orderId]);
+                $pdo->commit();
+                echo json_encode(["success" => true, "status" => "Cancelled"]);
+            } catch (Exception $txEx) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                echo json_encode(["success" => false, "error" => $txEx->getMessage()]);
+            }
+            break;
+
         case 'getInquiryMessages':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             autoCloseStaleInquiries($pdo);
             $inqId = intval($input['inquiry_id'] ?? 0);
             $stmt = $pdo->prepare("SELECT * FROM inquiries WHERE id = ?");
@@ -213,7 +264,7 @@ try {
             break;
 
         case 'sendInquiryReply':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             autoCloseStaleInquiries($pdo);
             $inqId = intval($input['inquiry_id'] ?? 0);
             $msg = trim($input['message'] ?? '');
@@ -240,7 +291,7 @@ try {
             break;
 
         case 'endInquiryChat':
-            $authUser = requireAuth($pdo, $input);
+            $authUser = requireCustomer($pdo, $input);
             $inqId = intval($input['inquiry_id'] ?? 0);
             $stmt = $pdo->prepare("SELECT * FROM inquiries WHERE id = ?");
             $stmt->execute([$inqId]);

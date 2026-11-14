@@ -62,6 +62,7 @@ const renderCustomerOrderRow = (o) => {
             <td>
                 <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                     <button type="button" class="btn btn-outline" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="window.openDeliveryTrackingModal('${o.id}')">🚚 Track</button>
+                    ${status === 'Processing' ? `<button type="button" class="btn btn-danger" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="window.cancelCustomerOrder('${o.id}')">✕ Cancel</button>` : ''}
                     ${status === 'Shipped' ? `<button type="button" class="btn" style="padding: 0.3rem 0.65rem; font-size: 0.8rem; background: #059669;" onclick="window.confirmOrderDelivered('${o.id}')">✅ Delivered</button>` : ''}
                     <button type="button" class="btn" style="padding: 0.3rem 0.65rem; font-size: 0.8rem;" onclick="window.printReceipt('${o.id}')">🖨️ Receipt</button>
                 </div>
@@ -167,12 +168,26 @@ window.openDeliveryTrackingModal = (orderId) => {
         </div>
         ${trackingProgressHtml}
         <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+            ${status === 'Processing' ? `<button type="button" class="btn btn-danger" onclick="window.cancelCustomerOrder('${o.id}', true)">✕ Cancel Order</button>` : ''}
             ${status === 'Shipped' ? `<button type="button" class="btn" style="background: #059669;" onclick="window.confirmOrderDelivered('${o.id}', true)">✅ Delivered</button>` : ''}
             <button type="button" class="btn btn-outline" onclick="window.printReceipt('${o.id}')">🖨️ Print Receipt</button>
             <button type="button" class="btn" onclick="document.getElementById('delivery-tracking-modal').style.display='none'">Close</button>
         </div>
     `;
     modal.style.display = 'flex';
+};
+
+window.cancelCustomerOrder = async (orderId, fromModal = false) => {
+    if (!confirm('Are you sure you want to cancel this Processing order?')) return;
+    const res = await apiCall('cancelOrder', { order_id: orderId });
+    if (res.success) {
+        window.showToast('Order cancelled and stock restored.');
+        await fetchStoreData({ fetchCart: false });
+        window.initCustomerDashboard();
+        if (fromModal) window.openDeliveryTrackingModal(orderId);
+    } else {
+        window.showToast(res.error || 'Could not cancel order.', 'error');
+    }
 };
 
 window.confirmOrderDelivered = async (orderId, fromModal = false) => {
@@ -903,10 +918,23 @@ window.initProfilePage = () => {
 // --- FLOATING CUSTOMER SUPPORT CHAT WIDGET ---
 let customerChatOpen = false;
 let customerChatPollTimer = null;
+let customerInquiryWatchTimer = null;
 let activeCustomerChatInquiryId = null;
 
-const getActiveReplyingInquiry = () => {
-    return localInquiries.find(inq => String(inq.status) === 'Replying') || null;
+const getReplyingInquiries = () => {
+    return localInquiries.filter(inq => String(inq.status) === 'Replying');
+};
+
+const ensureCustomerInquiryWatcher = () => {
+    if (customerInquiryWatchTimer) return;
+    customerInquiryWatchTimer = setInterval(async () => {
+        const uid = sessionStorage.getItem('loggedInUserId');
+        const acctType = (sessionStorage.getItem('accountType') || 'users').toLowerCase();
+        if (!uid || uid === 'null' || acctType !== 'users') return;
+        if (customerChatOpen) return;
+        await fetchStoreData({ fetchCart: false });
+        window.initCustomerSupportChat();
+    }, 10000);
 };
 
 const renderCustomerChatMessages = (inquiry, messages) => {
@@ -987,23 +1015,36 @@ window.endCustomerChat = async () => {
     }
 };
 
+window.switchCustomerChatThread = async (inqId) => {
+    activeCustomerChatInquiryId = String(inqId);
+    await window.refreshCustomerChatMessages();
+};
+
 window.initCustomerSupportChat = () => {
     const uid = sessionStorage.getItem('loggedInUserId');
+    const acctType = (sessionStorage.getItem('accountType') || 'users').toLowerCase();
     const existingRoot = document.getElementById('customer-chat-widget-root');
-    if (!uid || uid === 'null') {
+    if (!uid || uid === 'null' || acctType !== 'users') {
         if (existingRoot) existingRoot.remove();
+        if (customerInquiryWatchTimer) { clearInterval(customerInquiryWatchTimer); customerInquiryWatchTimer = null; }
         return;
     }
 
-    const activeInq = getActiveReplyingInquiry();
-    if (!activeInq) {
+    ensureCustomerInquiryWatcher();
+
+    const replyingList = getReplyingInquiries();
+    if (replyingList.length === 0) {
         activeCustomerChatInquiryId = null;
         if (existingRoot) existingRoot.remove();
         if (customerChatPollTimer) { clearInterval(customerChatPollTimer); customerChatPollTimer = null; }
         return;
     }
 
-    activeCustomerChatInquiryId = activeInq.id;
+    if (!activeCustomerChatInquiryId || !replyingList.some(x => String(x.id) === String(activeCustomerChatInquiryId))) {
+        activeCustomerChatInquiryId = String(replyingList[0].id);
+    }
+    const activeInq = replyingList.find(x => String(x.id) === String(activeCustomerChatInquiryId)) || replyingList[0];
+
     let root = existingRoot;
     if (!root) {
         root = document.createElement('div');
@@ -1011,13 +1052,14 @@ window.initCustomerSupportChat = () => {
         root.innerHTML = `
             <button type="button" id="customer-chat-fab" class="chat-fab" title="Chat with Staff" onclick="window.toggleCustomerChatPopup()">
                 💬
-                <span class="chat-fab-badge">1</span>
+                <span id="customer-chat-fab-badge" class="chat-fab-badge">${replyingList.length}</span>
             </button>
             <div id="customer-chat-popup" class="chat-popup" style="display: none;">
                 <div class="chat-sticky-header">
-                    <div>
+                    <div style="min-width: 0; flex: 1;">
                         <strong style="font-size: 0.95rem; display: block;">💬 Staff Support</strong>
                         <small style="color: #94a3b8; font-size: 0.72rem;">Live inquiry conversation</small>
+                        <select id="customer-chat-thread-select" onchange="window.switchCustomerChatThread(this.value)" style="display:none; margin-top:0.35rem; width:100%; padding:0.2rem 0.4rem; font-size:0.75rem; border-radius:6px;"></select>
                     </div>
                     <button type="button" id="customer-chat-end-btn" class="chat-end-btn" onclick="window.endCustomerChat()">End Chat</button>
                 </div>
@@ -1029,6 +1071,21 @@ window.initCustomerSupportChat = () => {
             </div>
         `;
         document.body.appendChild(root);
+    }
+
+    const badgeEl = document.getElementById('customer-chat-fab-badge');
+    if (badgeEl) badgeEl.textContent = String(replyingList.length);
+
+    const threadSel = document.getElementById('customer-chat-thread-select');
+    if (threadSel) {
+        if (replyingList.length > 1) {
+            threadSel.style.display = 'block';
+            threadSel.innerHTML = replyingList.map(inq =>
+                `<option value="${inq.id}" ${String(inq.id) === String(activeInq.id) ? 'selected' : ''}>#${inq.id}: ${escapeHtml(String(inq.message || '').slice(0, 28))}</option>`
+            ).join('');
+        } else {
+            threadSel.style.display = 'none';
+        }
     }
 
     const popup = document.getElementById('customer-chat-popup');

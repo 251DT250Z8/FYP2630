@@ -10,7 +10,14 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 }
 
-header("Access-Control-Allow-Origin: *");
+$reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($reqOrigin !== '' && (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#i', $reqOrigin) || $reqOrigin === 'null')) {
+    header("Access-Control-Allow-Origin: " . $reqOrigin);
+    header("Access-Control-Allow-Credentials: true");
+    header("Vary: Origin");
+} else {
+    header("Access-Control-Allow-Origin: *");
+}
 header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
