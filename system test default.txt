@@ -15,4 +15,4 @@ email: test@gmail.com
 password: Test123
 
 email: john@gmail.com
-password: (user-set password)
+password: JohnSin123
