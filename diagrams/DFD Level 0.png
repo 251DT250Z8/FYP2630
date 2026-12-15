@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1387.0950000000003 401.6583333333333" width="1387.0950000000003" height="401.6583333333333" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Cust" data-to="P1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Customer details" points="631.6300000000001,85.525 599.1730000000001,85.525 599.1730000000001,84.30000000000001 463.7090000000001,84.30000000000001 463.7090000000001,81.44166666666666 345.1430000000001,81.44166666666666" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P1" data-to="Cust" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Registration confirmation message" points="345.1430000000001,67.99166666666667 381.1430000000001,67.99166666666667 381.1430000000001,51 599.1730000000001,51 599.1730000000001,76.30000000000001 631.6300000000001,76.30000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P1" data-to="D1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Updated customer list" points="345.1430000000001,94.89166666666667 455.3930000000001,94.89166666666667 455.3930000000001,162.4 631.6300000000001,162.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cust" data-to="P2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="username and password" points="729.8960000000001,79.37500000000001 754.943,79.37500000000001 754.943,64.4625 929.017,64.4625 929.017,88.72500000000001 936.3685,88.72500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P2" data-to="Cust" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="login confirmation message" points="936.3685,102.17500000000001 929.017,102.17500000000001 929.017,97.7625 745.4390000000001,97.7625 745.4390000000001,91.67500000000001 729.8960000000001,91.67500000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D1" data-to="P2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="username and password" points="722.4860000000001,162.4 929.017,162.4 929.017,115.625 936.3685,115.625" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Staff" data-to="P3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Product details" points="107.14399999999999,224.65 288.4195000000001,224.65" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P3" data-to="D2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated product details" points="436.3325000000001,224.65 634.339,224.65 634.339,233.17083333333335 631.6300000000001,233.17083333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D2" data-to="P3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated product details" points="631.6300000000001,250.13750000000002 634.339,250.13750000000002 634.339,257.95000000000005 467.39300000000003,257.95000000000005 467.39300000000003,242.32500000000002 436.3325000000001,242.32500000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P3" data-to="Cust" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Product catalogue" points="436.3325000000001,206.97500000000002 443.3930000000001,206.97500000000002 443.3930000000001,120.25 599.1730000000001,120.25 599.1730000000001,94.75000000000001 631.6300000000001,94.75000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cust2" data-to="P4" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="order info" points="141.97100000000006,324.98750000000007 177.97100000000006,324.98750000000007 177.97100000000006,309.20833333333337 281.3590000000001,309.20833333333337 281.3590000000001,314.07500000000005 288.4195000000001,314.07500000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P4" data-to="Cust2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="invoice" points="288.4195000000001,337.64166666666665 281.3590000000001,337.64166666666665 281.3590000000001,342.5083333333333 189.25700000000006,342.5083333333333 189.25700000000006,337.2875 141.97100000000006,337.2875" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P4" data-to="D3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated order info" points="428.92250000000007,325.85833333333335 631.6300000000001,325.85833333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D3" data-to="P5" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="updated order details" points="732.8600000000001,325.85833333333335 936.3685,325.85833333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P5" data-to="Admin" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="sales report" points="1067.9795,325.85833333333335 1226.5990000000002,325.85833333333335" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Cust" data-to="P1" data-label="Customer details">
+  <rect x="471.7090000000001" y="68.30000000000001" width="95.46400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="519.4410000000001" y="83.45000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Customer details</text>
+</g>
+<g class="edge-label" data-from="P1" data-to="Cust" data-label="Registration confirmation message">
+  <rect x="389.14300000000014" y="35" width="178.03000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="478.15800000000013" y="50.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Registration confirmation message</text>
+</g>
+<g class="edge-label" data-from="P1" data-to="D1" data-label="Updated customer list">
+  <rect x="490.645" y="146.4" width="117.44200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="549.366" y="161.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Updated customer list</text>
+</g>
+<g class="edge-label" data-from="Cust" data-to="P2" data-label="username and password">
+  <rect x="762.943" y="48.4625" width="134.074" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="829.98" y="63.6125" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">username and password</text>
+</g>
+<g class="edge-label" data-from="P2" data-to="Cust" data-label="login confirmation message">
+  <rect x="753.4390000000001" y="81.7625" width="143.57800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="825.2280000000001" y="96.91250000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">login confirmation message</text>
+</g>
+<g class="edge-label" data-from="D1" data-to="P2" data-label="username and password">
+  <rect x="786.943" y="146.4" width="134.074" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="853.98" y="161.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">username and password</text>
+</g>
+<g class="edge-label" data-from="Staff" data-to="P3" data-label="Product details">
+  <rect x="151.144" y="208.65" width="88.33600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="195.312" y="223.8" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Product details</text>
+</g>
+<g class="edge-label" data-from="P3" data-to="D2" data-label="updated product details">
+  <rect x="475.393" y="208.65" width="126.946" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="538.866" y="223.8" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated product details</text>
+</g>
+<g class="edge-label" data-from="D2" data-to="P3" data-label="updated product details">
+  <rect x="475.393" y="241.95000000000002" width="126.946" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="538.866" y="257.1" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated product details</text>
+</g>
+<g class="edge-label" data-from="P3" data-to="Cust" data-label="Product catalogue">
+  <rect x="463.39300000000014" y="104.25" width="103.78000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="515.2830000000001" y="119.4" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Product catalogue</text>
+</g>
+<g class="edge-label" data-from="Cust2" data-to="P4" data-label="order info">
+  <rect x="185.97100000000006" y="293.20833333333337" width="63.388000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="217.66500000000008" y="308.35833333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">order info</text>
+</g>
+<g class="edge-label" data-from="P4" data-to="Cust2" data-label="invoice">
+  <rect x="197.25700000000006" y="326.5083333333333" width="52.102" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="223.30800000000005" y="341.6583333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">invoice</text>
+</g>
+<g class="edge-label" data-from="P4" data-to="D3" data-label="updated order info">
+  <rect x="477.86200000000014" y="309.85833333333335" width="103.18600000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="529.4550000000002" y="325.0083333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated order info</text>
+</g>
+<g class="edge-label" data-from="D3" data-to="P5" data-label="updated order details">
+  <rect x="770.2780000000001" y="309.85833333333335" width="117.44200000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="828.9990000000001" y="325.0083333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">updated order details</text>
+</g>
+<g class="edge-label" data-from="P5" data-to="Admin" data-label="sales report">
+  <rect x="1107.3310000000001" y="309.85833333333335" width="75.26800000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1144.9650000000001" y="325.0083333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">sales report</text>
+</g>
+<g class="node" data-id="Cust" data-label="Customer" data-shape="rectangle">
+  <rect x="631.6300000000001" y="67.07500000000002" width="98.26599999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="680.7630000000001" y="85.52500000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Customer</text>
+</g>
+<g class="node" data-id="Staff" data-label="Staff" data-shape="rectangle">
+  <rect x="40" y="206.20000000000002" width="67.14399999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="73.572" y="224.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Staff</text>
+</g>
+<g class="node" data-id="Cust2" data-label="/Customer" data-shape="rectangle">
+  <rect x="40.00000000000007" y="312.6875" width="101.971" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="90.98550000000007" y="331.1375" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">/Customer</text>
+</g>
+<g class="node" data-id="Admin" data-label="Administrator" data-shape="rectangle">
+  <rect x="1226.5990000000002" y="307.4083333333333" width="120.49600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1286.8470000000002" y="325.8583333333333" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Administrator</text>
+</g>
+<g class="node" data-id="P1" data-label="1.0
+Register" data-shape="stadium">
+  <rect x="252.80500000000006" y="54.541666666666664" width="92.338" height="53.800000000000004" rx="26.900000000000002" ry="26.900000000000002" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="298.97400000000005" y="81.44166666666666" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="298.97400000000005" dy="-3.9000000000000012">1.0</tspan><tspan x="298.97400000000005" dy="16.900000000000002">Register</tspan></text>
+</g>
+<g class="node" data-id="P2" data-label="2.0
+Login" data-shape="stadium">
+  <rect x="936.3685" y="75.275" width="76.036" height="53.800000000000004" rx="26.900000000000002" ry="26.900000000000002" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="974.3865000000001" y="102.17500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="974.3865000000001" dy="-3.9000000000000012">2.0</tspan><tspan x="974.3865000000001" dy="16.900000000000002">Login</tspan></text>
+</g>
+<g class="node" data-id="P3" data-label="3.0
+update &amp; view
+product catalogue" data-shape="stadium">
+  <rect x="288.4195000000001" y="189.3" width="147.913" height="70.7" rx="35.35" ry="35.35" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="362.3760000000001" y="224.65" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="362.3760000000001" dy="-12.350000000000001">3.0</tspan><tspan x="362.3760000000001" dy="16.900000000000002">update &amp; view</tspan><tspan x="362.3760000000001" dy="16.900000000000002">product catalogue</tspan></text>
+</g>
+<g class="node" data-id="P4" data-label="4.0
+place order &amp;
+generate invoice" data-shape="stadium">
+  <rect x="288.4195000000001" y="290.5083333333333" width="140.503" height="70.7" rx="35.35" ry="35.35" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="358.67100000000005" y="325.85833333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="358.67100000000005" dy="-12.350000000000001">4.0</tspan><tspan x="358.67100000000005" dy="16.900000000000002">place order &amp;</tspan><tspan x="358.67100000000005" dy="16.900000000000002">generate invoice</tspan></text>
+</g>
+<g class="node" data-id="P5" data-label="5.0
+Generate sales
+report" data-shape="stadium">
+  <rect x="936.3685" y="290.5083333333333" width="131.611" height="70.7" rx="35.35" ry="35.35" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1002.174" y="325.85833333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="1002.174" dy="-12.350000000000001">5.0</tspan><tspan x="1002.174" dy="16.900000000000002">Generate sales</tspan><tspan x="1002.174" dy="16.900000000000002">report</tspan></text>
+</g>
+<g class="node" data-id="D1" data-label="D1 | User" data-shape="cylinder">
+  <rect x="631.6300000000001" y="143.95" width="90.856" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="631.6300000000001" y1="143.95" x2="631.6300000000001" y2="180.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="722.4860000000001" y1="143.95" x2="722.4860000000001" y2="180.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="677.0580000000001" cy="180.85" rx="45.428" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="677.0580000000001" cy="143.95" rx="45.428" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="677.0580000000001" y="162.39999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">D1 | User</text>
+</g>
+<g class="node" data-id="D2" data-label="D2 | Product" data-shape="cylinder">
+  <rect x="631.6300000000001" y="223.20416666666668" width="113.086" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="631.6300000000001" y1="223.20416666666668" x2="631.6300000000001" y2="260.1041666666667" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="744.7160000000001" y1="223.20416666666668" x2="744.7160000000001" y2="260.1041666666667" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="688.1730000000001" cy="260.1041666666667" rx="56.543" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="688.1730000000001" cy="223.20416666666668" rx="56.543" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="688.1730000000001" y="241.6541666666667" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">D2 | Product</text>
+</g>
+<g class="node" data-id="D3" data-label="D3 | Order" data-shape="cylinder">
+  <rect x="631.6300000000001" y="307.40833333333336" width="101.22999999999999" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="631.6300000000001" y1="307.40833333333336" x2="631.6300000000001" y2="344.3083333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="732.8600000000001" y1="307.40833333333336" x2="732.8600000000001" y2="344.3083333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="682.2450000000001" cy="344.3083333333334" rx="50.614999999999995" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="682.2450000000001" cy="307.40833333333336" rx="50.614999999999995" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="682.2450000000001" y="325.85833333333335" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">D3 | Order</text>
+</g>
+</svg>
