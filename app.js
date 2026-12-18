@@ -14,6 +14,7 @@ let localOrders = [];
 let localComments = [];
 let localInquiries = [];
 let localInquiryMessages = [];
+let localLoyaltyTransactions = [];
 let userCart = [];
 
 window.configureCategoryApi = (folderName) => {
@@ -274,6 +275,7 @@ const fetchStoreData = async ({ fetchCart = false } = {}) => {
             id: parseInt(u.id, 10),
             role: 'customer',
             account_type: 'users',
+            loyalty_points: parseInt(u.loyalty_points, 10) || 0,
             addr1: u.addr1 || u.add1 || ''
         }));
 
@@ -303,6 +305,9 @@ const fetchStoreData = async ({ fetchCart = false } = {}) => {
                 id: String(o.id),
                 user_id: String(o.user_id),
                 total: parseFloat(o.total) || 0,
+                points_redeemed: parseInt(o.points_redeemed, 10) || 0,
+                points_discount: parseFloat(o.points_discount) || 0,
+                points_earned: parseInt(o.points_earned, 10) || 0,
                 items,
                 shipping_name: o.shipping_name || o.paymentName || 'Valued Customer',
                 shipping_phone: o.shipping_phone || '',
@@ -333,6 +338,13 @@ const fetchStoreData = async ({ fetchCart = false } = {}) => {
             ...m,
             id: String(m.id),
             inquiry_id: String(m.inquiry_id)
+        }));
+
+        localLoyaltyTransactions = (data.loyalty_transactions || []).map(t => ({
+            ...t,
+            id: String(t.id),
+            user_id: String(t.user_id),
+            points_change: parseInt(t.points_change, 10) || 0
         }));
 
         const userId = sessionStorage.getItem('loggedInUserId');

@@ -99,12 +99,30 @@ try {
                 }
 
                 $shippingFee = $subtotal >= 80.0 ? 0.00 : 8.00;
-                $finalTotal = round($subtotal + ($subtotal * 0.06) + $shippingFee, 2);
+                $grossTotal = round($subtotal + ($subtotal * 0.06) + $shippingFee, 2);
 
-                $stmt = $pdo->prepare("INSERT INTO orders (user_id, total, status, paymentName, fulfillment_type, shipping_name, shipping_phone, shipping_address, shipping_city, shipping_state, shipping_postcode, shipping_fee, tracking_number, courier, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                // Loyalty points redemption (10,000 pts = RM10.00 off) & earning (1 pt per RM0.01 spent)
+                $uLockStmt = $pdo->prepare("SELECT loyalty_points FROM users WHERE id = ? FOR UPDATE");
+                $uLockStmt->execute([$authUser['id']]);
+                $availPoints = max(0, intval($uLockStmt->fetchColumn() ?: 0));
+
+                $requestedBlocks = max(0, intdiv(intval($o['points_redeemed'] ?? 0), 10000));
+                $maxBlocksByBalance = intdiv($availPoints, 10000);
+                $maxBlocksByTotal = (int)floor($grossTotal / 10.0);
+                $appliedBlocks = min($requestedBlocks, $maxBlocksByBalance, $maxBlocksByTotal);
+
+                $pointsRedeemed = $appliedBlocks * 10000;
+                $pointsDiscount = round($appliedBlocks * 10.00, 2);
+                $finalTotal = max(0.00, round($grossTotal - $pointsDiscount, 2));
+                $pointsEarned = (int)round($finalTotal * 100);
+
+                $stmt = $pdo->prepare("INSERT INTO orders (user_id, total, points_redeemed, points_discount, points_earned, status, paymentName, fulfillment_type, shipping_name, shipping_phone, shipping_address, shipping_city, shipping_state, shipping_postcode, shipping_fee, tracking_number, courier, items) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([
                     $authUser['id'],
                     $finalTotal,
+                    $pointsRedeemed,
+                    $pointsDiscount,
+                    $pointsEarned,
                     'Processing',
                     $shippingName,
                     'delivery',
@@ -126,7 +144,17 @@ try {
                     $itemStmt->execute([$orderId, intval($vi['id']), $vi['quantity'], $vi['price'], $vi['quantity'] * $vi['price']]);
                 }
 
-                $pdo->prepare("UPDATE users SET cart = '[]' WHERE id = ?")->execute([$authUser['id']]);
+                $newPoints = max(0, $availPoints - $pointsRedeemed + $pointsEarned);
+                $pdo->prepare("UPDATE users SET cart = '[]', loyalty_points = ? WHERE id = ?")->execute([$newPoints, $authUser['id']]);
+
+                $ltIns = $pdo->prepare("INSERT INTO loyalty_transactions (user_id, order_id, points_change, description) VALUES (?, ?, ?, ?)");
+                if ($pointsRedeemed > 0) {
+                    $ltIns->execute([$authUser['id'], $orderId, -$pointsRedeemed, "Redeemed for RM" . number_format($pointsDiscount, 2) . " off on Order #$orderId"]);
+                }
+                if ($pointsEarned > 0) {
+                    $ltIns->execute([$authUser['id'], $orderId, $pointsEarned, "Earned from Order #$orderId (RM" . number_format($finalTotal, 2) . ")"]);
+                }
+
                 $pdo->commit();
 
                 echo json_encode([
@@ -134,7 +162,11 @@ try {
                     "order_id" => $orderId,
                     "tracking_number" => $trackingNumber,
                     "courier" => $courier,
-                    "stockDecremented" => true
+                    "stockDecremented" => true,
+                    "points_redeemed" => $pointsRedeemed,
+                    "points_discount" => $pointsDiscount,
+                    "points_earned" => $pointsEarned,
+                    "new_loyalty_points" => $newPoints
                 ]);
             } catch (Exception $txEx) {
                 if ($pdo->inTransaction()) $pdo->rollBack();
@@ -210,7 +242,7 @@ try {
             }
             $pdo->beginTransaction();
             try {
-                $stmt = $pdo->prepare("SELECT id, user_id, status, items FROM orders WHERE id = ? FOR UPDATE");
+                $stmt = $pdo->prepare("SELECT id, user_id, status, items, points_redeemed, points_earned FROM orders WHERE id = ? FOR UPDATE");
                 $stmt->execute([$orderId]);
                 $ord = $stmt->fetch(PDO::FETCH_ASSOC);
                 if (!$ord || (string)$ord['user_id'] !== (string)$authUser['id']) {
@@ -238,6 +270,16 @@ try {
                         }
                     }
                 }
+
+                $pRedeemed = intval($ord['points_redeemed'] ?? 0);
+                $pEarned = intval($ord['points_earned'] ?? 0);
+                $netDelta = $pRedeemed - $pEarned;
+                if ($netDelta !== 0) {
+                    $pdo->prepare("UPDATE users SET loyalty_points = GREATEST(0, loyalty_points + ?) WHERE id = ?")->execute([$netDelta, $authUser['id']]);
+                    $pdo->prepare("INSERT INTO loyalty_transactions (user_id, order_id, points_change, description) VALUES (?, ?, ?, ?)")
+                        ->execute([$authUser['id'], $orderId, $netDelta, "Order #$orderId cancelled (points adjusted)"]);
+                }
+
                 $pdo->prepare("UPDATE orders SET status = 'Cancelled' WHERE id = ?")->execute([$orderId]);
                 $pdo->commit();
                 echo json_encode(["success" => true, "status" => "Cancelled"]);

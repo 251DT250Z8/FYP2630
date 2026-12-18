@@ -71,6 +71,47 @@ const renderCustomerOrderRow = (o) => {
     `;
 };
 
+const renderCustomerLoyaltyCard = (userId) => {
+    const balEl = document.getElementById('loyalty-balance-display');
+    if (!balEl) return;
+    const u = localUsers.find(user => String(user.id) === String(userId));
+    const pts = u ? (parseInt(u.loyalty_points, 10) || 0) : 0;
+    const redeemableBlocks = Math.floor(pts / 10000);
+    const redeemableRm = redeemableBlocks * 10;
+    const modPts = pts % 10000;
+    const pct = Math.min(100, Math.round((modPts / 10000) * 100));
+
+    balEl.textContent = `${pts.toLocaleString()} pts`;
+    const voucherEl = document.getElementById('loyalty-voucher-display');
+    if (voucherEl) voucherEl.textContent = `(RM${redeemableRm.toFixed(2)} redeemable · ${redeemableBlocks} × RM10 off)`;
+    const barEl = document.getElementById('loyalty-progress-bar');
+    if (barEl) barEl.style.width = `${redeemableBlocks > 0 && modPts === 0 ? 100 : pct}%`;
+    const txtEl = document.getElementById('loyalty-progress-text');
+    if (txtEl) {
+        txtEl.textContent = redeemableBlocks > 0
+            ? `🎉 You have ${redeemableBlocks} × RM10.00 reward(s) ready! (${modPts.toLocaleString()} / 10,000 pts toward next RM10.00)`
+            : `${modPts.toLocaleString()} / 10,000 pts toward your next RM10.00 reward`;
+    }
+
+    const histTbody = document.getElementById('loyalty-history-tbody');
+    if (histTbody) {
+        const myTx = localLoyaltyTransactions.filter(t => String(t.user_id) === String(userId));
+        if (myTx.length === 0) {
+            histTbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:var(--text-muted); padding: 1rem;">No points activity yet. Place an order to start earning!</td></tr>';
+        } else {
+            histTbody.innerHTML = myTx.map(t => {
+                const sign = t.points_change >= 0 ? '+' : '';
+                const color = t.points_change >= 0 ? '#059669' : '#dc2626';
+                return `<tr>
+                    <td style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(formatOrderDate(t.created_at))}</td>
+                    <td style="font-size:0.86rem;">${escapeHtml(t.description)}</td>
+                    <td style="font-weight:800; color:${color};">${sign}${t.points_change.toLocaleString()} pts</td>
+                </tr>`;
+            }).join('');
+        }
+    }
+};
+
 window.initCustomerDashboard = () => {
     const tbody = document.getElementById('customer-orders-tbody');
     if (!tbody) return;
@@ -80,6 +121,8 @@ window.initCustomerDashboard = () => {
         tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding: 2.5rem 1rem;"><div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👋</div><strong>Welcome! Sign in to view your personal orders.</strong><p style="color:var(--text-muted); margin-bottom: 1.25rem;">Log in to track your package deliveries and print official receipts, or browse our toy catalog.</p><div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;"><a href="../Guest/login.html" class="btn">Log In</a><a href="products.html" class="btn btn-outline">Explore Pet Toys</a></div></td></tr>';
         return;
     }
+
+    renderCustomerLoyaltyCard(userId);
 
     const ordersToShow = localOrders.filter(o => String(o.user_id) === userId);
     if (ordersToShow.length === 0) {
@@ -247,8 +290,9 @@ window.printReceipt = (orderId) => {
         <table class="receipt-table"><thead><tr><th>Item Description</th><th style="text-align:right">Amount</th></tr></thead><tbody>${receiptItemsRows}
         <tr><td>Subtotal</td><td style="text-align:right">RM${subtotalSum.toFixed(2)}</td></tr>
         <tr><td>SST (6%)</td><td style="text-align:right">RM${tax.toFixed(2)}</td></tr>
-        <tr><td>Nationwide Delivery</td><td style="text-align:right">${shippingFee === 0 ? 'FREE' : `RM${shippingFee.toFixed(2)}`}</td></tr></tbody></table>
-        <div class="total-box">Total Paid: RM${o.total.toFixed(2)}</div>
+        <tr><td>Nationwide Delivery</td><td style="text-align:right">${shippingFee === 0 ? 'FREE' : `RM${shippingFee.toFixed(2)}`}</td></tr>
+        ${o.points_discount > 0 ? `<tr style="color:#059669;"><td>Loyalty Points Redeemed (${(o.points_redeemed || 0).toLocaleString()} pts)</td><td style="text-align:right">-RM${parseFloat(o.points_discount).toFixed(2)}</td></tr>` : ''}</tbody></table>
+        <div class="total-box">Total Paid: RM${o.total.toFixed(2)}${o.points_earned > 0 ? `<div style="font-size:13px;font-weight:700;color:#059669;margin-top:4px;">🎁 Loyalty Points Earned: +${o.points_earned.toLocaleString()} pts</div>` : ''}</div>
         <div class="delivery-box"><strong>🚚 DELIVERY DISPATCH:</strong> ${escapeHtml(fullAddress)} (${escapeHtml(courier)} · ${escapeHtml(trackNo)})</div>
         <div style="margin-top:30px;text-align:center" class="no-print"><button onclick="window.print()" style="padding:8px 20px;font-weight:700;cursor:pointer">Print Receipt</button></div>
         <script>window.onload=function(){window.print();};<\/script></body></html>
@@ -481,12 +525,51 @@ window.initCheckoutPage = async () => {
 
     const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
     const tax = subtotal * 0.06;
-    const total = subtotal + tax + shippingFee;
+    const grossTotal = subtotal + tax + shippingFee;
+
+    const availPts = u ? (parseInt(u.loyalty_points, 10) || 0) : 0;
+    const balEl = document.getElementById('checkout-points-balance');
+    if (balEl) balEl.innerText = `${availPts.toLocaleString()} pts`;
+
+    const redeemSel = document.getElementById('checkout-redeem-blocks');
+    if (redeemSel) {
+        const maxBlocks = Math.min(Math.floor(availPts / 10000), Math.floor(grossTotal / 10));
+        let opts = '<option value="0">Do not redeem (0 pts)</option>';
+        for (let b = 1; b <= maxBlocks; b++) {
+            const ptsCost = b * 10000;
+            const rmOff = (b * 10).toFixed(2);
+            opts += `<option value="${b}">Redeem ${ptsCost.toLocaleString()} pts (-RM${rmOff})</option>`;
+        }
+        redeemSel.innerHTML = opts;
+        redeemSel.disabled = maxBlocks === 0;
+    }
 
     if (document.getElementById('checkout-subtotal-display')) document.getElementById('checkout-subtotal-display').innerText = `RM${subtotal.toFixed(2)}`;
     if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM80+)' : 'RM8.00 (Flat Rate)';
     if (document.getElementById('checkout-tax-display')) document.getElementById('checkout-tax-display').innerText = `RM${tax.toFixed(2)}`;
-    if (document.getElementById('checkout-total-display')) document.getElementById('checkout-total-display').innerText = `RM${total.toFixed(2)}`;
+    window.updateCheckoutSummary();
+};
+
+window.updateCheckoutSummary = () => {
+    const subtotal = userCart.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (parseInt(item.quantity, 10) || 1)), 0);
+    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const tax = subtotal * 0.06;
+    const grossTotal = subtotal + tax + shippingFee;
+
+    const blocks = parseInt(document.getElementById('checkout-redeem-blocks')?.value || '0', 10) || 0;
+    const discount = Math.min(grossTotal, blocks * 10.0);
+    const finalTotal = Math.max(0, grossTotal - discount);
+    const estEarned = Math.round(finalTotal * 100);
+
+    const discRow = document.getElementById('checkout-discount-row');
+    const discDisp = document.getElementById('checkout-discount-display');
+    if (discRow && discDisp) {
+        discRow.style.display = discount > 0 ? 'flex' : 'none';
+        discDisp.innerText = `-RM${discount.toFixed(2)}`;
+    }
+    if (document.getElementById('checkout-total-display')) document.getElementById('checkout-total-display').innerText = `RM${finalTotal.toFixed(2)}`;
+    const earnEl = document.getElementById('checkout-earn-preview');
+    if (earnEl) earnEl.innerText = `You will earn +${estEarned.toLocaleString()} pts on this order (1 pt per RM0.01)`;
 };
 
 let isSubmittingCheckout = false;
@@ -542,13 +625,16 @@ window.handleCheckout = async (event) => {
 
         const subtotal = userCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
         const shippingFee = subtotal >= 80 ? 0.00 : 8.00;
-        const finalTotal = subtotal + (subtotal * 0.06) + shippingFee;
+        const redeemBlocks = parseInt(document.getElementById('checkout-redeem-blocks')?.value || '0', 10) || 0;
+        const pointsRedeemed = Math.max(0, redeemBlocks * 10000);
+        const finalTotal = Math.max(0, subtotal + (subtotal * 0.06) + shippingFee - (redeemBlocks * 10));
         const trackingNumber = `JT-MY-${Math.floor(10000000 + Math.random() * 90000000)}`;
 
         const orderRes = await apiCall('addOrder', {
             order: {
                 user_id: currentUserId,
                 total: finalTotal,
+                points_redeemed: pointsRedeemed,
                 shipping_name: recipientName,
                 shipping_phone: recipientPhone,
                 shipping_address: address,
@@ -573,8 +659,9 @@ window.handleCheckout = async (event) => {
 
         userCart = [];
         await syncCartToDB();
-        window.showToast(`Order Placed! Tracking: ${orderRes.tracking_number || trackingNumber} 🚚`);
-        setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+        const earnedNote = orderRes.points_earned > 0 ? ` (+${orderRes.points_earned.toLocaleString()} pts earned!)` : '';
+        window.showToast(`Order Placed! Tracking: ${orderRes.tracking_number || trackingNumber} 🚚${earnedNote}`);
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
     } finally {
         if (!orderSucceeded) {
             isSubmittingCheckout = false;

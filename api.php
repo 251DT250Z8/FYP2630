@@ -57,7 +57,10 @@ function issueAuthToken($userId, $passwordHash, $accountType = 'users') {
 
 function fetchAccountByTableAndId($pdo, $table, $id) {
     $tbl = ($table === 'admsta') ? 'admsta' : 'users';
-    $stmt = $pdo->prepare("SELECT id, email, password, role, firstName, lastName FROM $tbl WHERE id = ?");
+    $cols = ($tbl === 'users')
+        ? "id, email, password, role, firstName, lastName, loyalty_points"
+        : "id, email, password, role, firstName, lastName";
+    $stmt = $pdo->prepare("SELECT $cols FROM $tbl WHERE id = ?");
     $stmt->execute([$id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$row) return null;
@@ -289,7 +292,7 @@ function handleSharedApiAction($pdo, $action, $input) {
             $users = [];
             $admsta = [];
             if ($isPrivStaffOrAdmin) {
-                $usersRaw = $pdo->query("SELECT id, email, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country FROM users ORDER BY id ASC")->fetchAll(PDO::FETCH_ASSOC);
+                $usersRaw = $pdo->query("SELECT id, email, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country, loyalty_points FROM users ORDER BY id ASC")->fetchAll(PDO::FETCH_ASSOC);
                 foreach ($usersRaw as $u) {
                     $u['role'] = 'customer';
                     $u['account_type'] = 'users';
@@ -304,7 +307,10 @@ function handleSharedApiAction($pdo, $action, $input) {
                     $admsta[] = $a;
                 }
             } elseif ($authUser) {
-                $uStmt = $pdo->prepare("SELECT id, email, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country FROM $authTable WHERE id = ?");
+                $cols = ($authTable === 'users')
+                    ? "id, email, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country, loyalty_points"
+                    : "id, email, role, firstName, lastName, phoneExt, phone, add1, city, state, zip, country";
+                $uStmt = $pdo->prepare("SELECT $cols FROM $authTable WHERE id = ?");
                 $uStmt->execute([$authUser['id']]);
                 foreach ($uStmt->fetchAll(PDO::FETCH_ASSOC) as $u) {
                     $u['account_type'] = $authTable;
@@ -373,6 +379,23 @@ function handleSharedApiAction($pdo, $action, $input) {
                 }
             }
 
+            $loyaltyTransactions = [];
+            if ($isPrivStaffOrAdmin) {
+                try {
+                    $loyaltyTransactions = $pdo->query("SELECT * FROM loyalty_transactions ORDER BY id DESC LIMIT 100")->fetchAll(PDO::FETCH_ASSOC);
+                } catch (Exception $e) {
+                    $loyaltyTransactions = [];
+                }
+            } elseif ($authUser && $authTable === 'users') {
+                try {
+                    $ltStmt = $pdo->prepare("SELECT * FROM loyalty_transactions WHERE user_id = ? ORDER BY id DESC LIMIT 50");
+                    $ltStmt->execute([$authUser['id']]);
+                    $loyaltyTransactions = $ltStmt->fetchAll(PDO::FETCH_ASSOC);
+                } catch (Exception $e) {
+                    $loyaltyTransactions = [];
+                }
+            }
+
             echo json_encode([
                 "users" => $users,
                 "admsta" => $admsta,
@@ -381,7 +404,8 @@ function handleSharedApiAction($pdo, $action, $input) {
                 "orders" => $orders,
                 "comments" => $comments,
                 "inquiries" => $inquiries,
-                "inquiry_messages" => $inquiryMessages
+                "inquiry_messages" => $inquiryMessages,
+                "loyalty_transactions" => $loyaltyTransactions
             ]);
             return true;
 

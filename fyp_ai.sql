@@ -59,6 +59,7 @@ CREATE TABLE `users` (
   `state` varchar(50) DEFAULT '',
   `zip` varchar(20) DEFAULT '',
   `country` varchar(50) DEFAULT 'Malaysia',
+  `loyalty_points` int(11) NOT NULL DEFAULT 0,
   `created_at` datetime DEFAULT current_timestamp(),
   `updated_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `cart` longtext DEFAULT NULL,
@@ -144,6 +145,9 @@ CREATE TABLE `orders` (
   `user_id` int(11) DEFAULT NULL,
   `date` datetime DEFAULT current_timestamp(),
   `total` decimal(10,2) NOT NULL,
+  `points_redeemed` int(11) NOT NULL DEFAULT 0,
+  `points_discount` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `points_earned` int(11) NOT NULL DEFAULT 0,
   `status` varchar(50) NOT NULL DEFAULT 'Processing',
   `paymentName` varchar(100) NOT NULL,
   `fulfillment_type` varchar(20) NOT NULL DEFAULT 'delivery',
@@ -254,6 +258,21 @@ CREATE TABLE `inquiry_messages` (
   PRIMARY KEY (`id`),
   KEY `idx_inq_msg_inquiry` (`inquiry_id`),
   CONSTRAINT `fk_inq_msg_inquiry` FOREIGN KEY (`inquiry_id`) REFERENCES `inquiries` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- Table structure for `loyalty_transactions`
+-- ----------------------------------------------------------------------------
+CREATE TABLE `loyalty_transactions` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `points_change` int(11) NOT NULL,
+  `description` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_loyalty_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_loyalty_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
