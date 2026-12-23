@@ -280,10 +280,11 @@ window.renderAdminUsers = () => {
     const currentUserId = String(sessionStorage.getItem('loggedInUserId') || '');
     const currentAccountType = (sessionStorage.getItem('accountType') || 'admsta').toLowerCase();
 
-    const renderList = (list, tbody) => {
+    const renderList = (list, tbody, showActions = true) => {
         if (!tbody) return;
+        const colCount = showActions ? 4 : 3;
         if (list.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center">No accounts found.</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="${colCount}" class="text-center">No accounts found.</td></tr>`;
             return;
         }
         tbody.innerHTML = list.map(u => {
@@ -295,16 +296,12 @@ window.renderAdminUsers = () => {
             let roleControl = '';
             let actionControl = '';
 
-            if (isAdminUser) {
-                if (acctType === 'admsta') {
-                    roleControl = `
-                        <select onchange="window.updateUserRole('${u.id}', '${acctType}', this.value)" style="padding: 0.2rem; font-weight: 500;" ${isSelf ? 'disabled title="You cannot change your own active admin role"' : ''}>
-                            <option value="staff" ${userRole === 'staff' ? 'selected' : ''}>Staff</option>
-                            <option value="admin" ${userRole === 'admin' ? 'selected' : ''}>Admin</option>
-                        </select>`;
-                } else {
-                    roleControl = `<span class="badge badge-success">Customer</span>`;
-                }
+            if (isAdminUser && acctType === 'admsta') {
+                roleControl = `
+                    <select onchange="window.updateUserRole('${u.id}', '${acctType}', this.value)" style="padding: 0.2rem; font-weight: 500;" ${isSelf ? 'disabled title="You cannot change your own active admin role"' : ''}>
+                        <option value="staff" ${userRole === 'staff' ? 'selected' : ''}>Staff</option>
+                        <option value="admin" ${userRole === 'admin' ? 'selected' : ''}>Admin</option>
+                    </select>`;
                 actionControl = isSelf
                     ? '<span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Active Session</span>'
                     : `<button class="btn btn-danger" style="padding: 0.2rem 0.5rem;" onclick="window.deleteUser('${u.id}', '${acctType}')">Del</button>`;
@@ -318,13 +315,13 @@ window.renderAdminUsers = () => {
                 <td>${escapeHtml(u.firstName)} ${escapeHtml(u.lastName)}${isSelf ? ' <span class="badge badge-cat">You</span>' : ''}</td>
                 <td>${escapeHtml(u.email)}</td>
                 <td>${roleControl}</td>
-                <td>${actionControl}</td>
+                ${showActions ? `<td>${actionControl}</td>` : ''}
             </tr>`;
         }).join('');
     };
 
-    renderList(localAdmsta, adminTbody);
-    renderList(localUsers, custTbody);
+    renderList(localAdmsta, adminTbody, true);
+    renderList(localUsers, custTbody, false);
 };
 
 window.openAddAdminModal = () => {
@@ -406,9 +403,12 @@ window.updateUserRole = async (id, accountType, role) => {
     }
 };
 
+// Only Admin/Staff (`admsta`) accounts can be deleted; customer accounts are view-only
 window.deleteUser = async (id, accountType) => {
-    const sourceList = accountType === 'admsta' ? localAdmsta : localUsers;
-    const target = sourceList.find(x => String(x.id) === String(id));
+    if (accountType !== 'admsta') {
+        return window.showToast('Customer accounts are view-only and cannot be deleted.', 'error');
+    }
+    const target = localAdmsta.find(x => String(x.id) === String(id));
     if (!target) return;
     const currentAccountType = (sessionStorage.getItem('accountType') || 'admsta').toLowerCase();
     if (String(target.id) === String(sessionStorage.getItem('loggedInUserId')) && accountType === currentAccountType) {

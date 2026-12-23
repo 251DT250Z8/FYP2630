@@ -137,42 +137,32 @@ try {
             echo json_encode(["success" => true]);
             break;
 
+        // Delete an Admin/Staff account from `admsta` (customer accounts in `users` are view-only)
         case 'deleteUser':
             $authAdmin = requireAdmin($pdo, $input);
             $targetId = $input['id'] ?? null;
             $targetTable = (isset($input['account_type']) && $input['account_type'] === 'admsta') ? 'admsta' : 'users';
+            if ($targetTable !== 'admsta') {
+                echo json_encode(["success" => false, "error" => "Customer accounts are view-only and cannot be deleted."]);
+                break;
+            }
             $authTable = ($authAdmin['account_type'] ?? 'admsta');
             if ($targetTable === $authTable && (string)$targetId === (string)$authAdmin['id']) {
                 echo json_encode(["success" => false, "error" => "Cannot delete your own logged-in admin account."]);
                 break;
             }
-            if ($targetTable === 'admsta') {
-                $chk = $pdo->prepare("SELECT role FROM admsta WHERE id = ?");
-                $chk->execute([$targetId]);
-                $curRole = strtolower($chk->fetchColumn() ?: '');
-                if ($curRole === 'admin') {
-                    $admCount = (int)$pdo->query("SELECT COUNT(*) FROM admsta WHERE LOWER(role) = 'admin'")->fetchColumn();
-                    if ($admCount <= 1) {
-                        echo json_encode(["success" => false, "error" => "Cannot delete the last admin account."]);
-                        break;
-                    }
+            $chk = $pdo->prepare("SELECT role FROM admsta WHERE id = ?");
+            $chk->execute([$targetId]);
+            $curRole = strtolower($chk->fetchColumn() ?: '');
+            if ($curRole === 'admin') {
+                $admCount = (int)$pdo->query("SELECT COUNT(*) FROM admsta WHERE LOWER(role) = 'admin'")->fetchColumn();
+                if ($admCount <= 1) {
+                    echo json_encode(["success" => false, "error" => "Cannot delete the last admin account."]);
+                    break;
                 }
-                $pdo->prepare("DELETE FROM admsta WHERE id = ?")->execute([$targetId]);
-                echo json_encode(["success" => true]);
-                break;
             }
-            $pdo->beginTransaction();
-            try {
-                $pdo->prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                $pdo->prepare("UPDATE comments SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                $pdo->prepare("UPDATE inquiries SET user_id = NULL WHERE user_id = ?")->execute([$targetId]);
-                $pdo->prepare("DELETE FROM users WHERE id=?")->execute([$targetId]);
-                $pdo->commit();
-                echo json_encode(["success" => true]);
-            } catch (Exception $txEx) {
-                if ($pdo->inTransaction()) $pdo->rollBack();
-                echo json_encode(["success" => false, "error" => $txEx->getMessage()]);
-            }
+            $pdo->prepare("DELETE FROM admsta WHERE id = ?")->execute([$targetId]);
+            echo json_encode(["success" => true]);
             break;
 
         case 'addCategory':
