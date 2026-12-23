@@ -1,4 +1,18 @@
-// PetToy Store - Customer Module (External JS)
+/**
+ * ============================================================================
+ * PETTOY STORE - CUSTOMER MODULE (Customer/app.js)
+ * ============================================================================
+ * EDITING NOTES:
+ * - renderCustomerLoyaltyCard() : Dashboard points balance, progress & history
+ * - initCustomerDashboard()     : Customer orders table (Track / Cancel / Delivered / Receipt)
+ * - printReceipt()              : Printable order receipt with loyalty summary
+ * - initCheckoutPage() / updateCheckoutSummary() / handleCheckout()
+ *     -> Shipping, SST (6%), shipping fee (FREE >= RM80, else RM8),
+ *        Loyalty redemption (10,000 pts = RM10 off) & earning (1 pt per RM0.01)
+ * - initProfilePage() / handleUpdateProfile() : Locked +60 & Malaysia profile editor
+ * - initCustomerSupportChat()   : Floating bottom-right chat popup + 10s live watcher
+ * ============================================================================
+ */
 window.configureCategoryApi('Customer');
 
 const renderCustomerNav = () => {

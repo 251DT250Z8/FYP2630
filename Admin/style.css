@@ -1,20 +1,24 @@
 /* ==========================================================================
    PETTOY STORE - ADMIN & STAFF STYLESHEET (External CSS)
+   --------------------------------------------------------------------------
+   EDITING GUIDE:
+   - Change admin theme colors or spacing inside :root { ... }
+   - Print rules for Sales Report chart are inside @media print { ... }
    ========================================================================== */
 
 :root {
-    --primary: #10b981;
+    --primary: #10b981;          /* Main green brand color */
     --primary-hover: #059669;
     --primary-dark: #047857;
     --primary-light: #ecfdf5;
-    --secondary: #0f172a;
+    --secondary: #0f172a;        /* Dark navy header/footer/headings */
     --secondary-light: #1e293b;
-    --bg-light: #f8fafc;
-    --bg-white: #ffffff;
+    --bg-light: #f8fafc;         /* Page background */
+    --bg-white: #ffffff;         /* Panel background */
     --text-dark: #0f172a;
     --text-muted: #64748b;
     --border-color: #e2e8f0;
-    --danger: #ef4444;
+    --danger: #ef4444;           /* Red for delete/alert badges */
     --success: #10b981;
     --warning: #f59e0b;
     --radius: 12px;

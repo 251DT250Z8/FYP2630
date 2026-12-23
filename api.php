@@ -1,5 +1,21 @@
 <?php
-// General (Non-Separable) Backend Core: Session, CORS, MySQL PDO, Auth Guards & Shared Actions
+/**
+ * ============================================================================
+ * PETTOY STORE - SHARED BACKEND CORE (api.php)
+ * ============================================================================
+ * EDITING NOTES:
+ * 1. Database settings ($host, $username, $password, dbname=fyp_ai) are below.
+ * 2. Accounts are split into two tables:
+ *    - `admsta`: Admin & Staff accounts
+ *    - `users` : Customer accounts (includes `loyalty_points`)
+ * 3. Auth uses PHP sessions + HMAC-SHA256 tokens (`id.account_type.sig`).
+ * 4. Shared actions (`getAll`, `checkAuth`, `logout`, `submitContact`) live in
+ *    handleSharedApiAction(); module-specific actions live in:
+ *    - Guest/api.php     (login, register)
+ *    - Customer/api.php  (cart, addOrder + loyalty, cancelOrder, confirmDelivery, chat)
+ *    - Admin/api.php     (products, categories, orders, admsta/users, chat reply)
+ * ============================================================================
+ */
 ini_set('display_errors', 0);
 error_reporting(E_ALL);
 

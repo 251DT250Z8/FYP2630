@@ -1,4 +1,19 @@
-// General (Non-Separable) Frontend Core: API Client, DB Sync, Auth Session Sync, Utilities & Navigation Chrome
+/**
+ * ============================================================================
+ * PETTOY STORE - SHARED FRONTEND CORE (app.js)
+ * ============================================================================
+ * EDITING NOTES:
+ * - Global arrays synced from MySQL via fetchStoreData():
+ *     localAdmsta, localUsers, localCategories, localProducts,
+ *     localOrders, localComments, localInquiries, localInquiryMessages,
+ *     localLoyaltyTransactions, userCart
+ * - Key shared helpers:
+ *     configureCategoryApi(folder) -> points API_URL to Guest/Customer/Admin api.php
+ *     apiCall(action, payload)     -> sends POST JSON + authToken to PHP API
+ *     formatMyPhoneDigits(raw)     -> formats Malaysian 10-digit phone (2-4-4)
+ *     renderCategoryChrome(...)    -> renders shared top navbar & footer
+ * ============================================================================
+ */
 const isFileProtocol = window.location.protocol === 'file:';
 const FETCH_CREDENTIALS = isFileProtocol ? 'omit' : 'include';
 const PLACEHOLDER_IMAGE = 'https://placehold.co/400x300/e2e8f0/64748b?text=No+Image';

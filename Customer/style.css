@@ -1,25 +1,29 @@
 /* ==========================================================================
    PETTOY STORE - CUSTOMER STYLESHEET (External CSS)
+   --------------------------------------------------------------------------
+   EDITING GUIDE:
+   - Change brand colors, corner roundness, or shadows inside :root { ... }
+   - Floating support chat widget styles are at the bottom of this file
    ========================================================================== */
 
 :root {
-    --primary: #10b981;
-    --primary-hover: #059669;
+    --primary: #10b981;          /* Main green brand color */
+    --primary-hover: #059669;    /* Darker green on button hover */
     --primary-dark: #047857;
-    --primary-light: #ecfdf5;
-    --secondary: #0f172a;
+    --primary-light: #ecfdf5;    /* Soft green tint */
+    --secondary: #0f172a;        /* Dark navy header/footer/headings */
     --secondary-light: #1e293b;
-    --accent: #f59e0b;
-    --bg-light: #f8fafc;
-    --bg-white: #ffffff;
+    --accent: #f59e0b;           /* Amber/gold accent */
+    --bg-light: #f8fafc;         /* Page background */
+    --bg-white: #ffffff;         /* Card/panel background */
     --text-dark: #0f172a;
     --text-muted: #64748b;
     --border-color: #e2e8f0;
-    --danger: #ef4444;
+    --danger: #ef4444;           /* Red for cancel/delete/error */
     --success: #10b981;
     --warning: #f59e0b;
-    --radius: 12px;
-    --radius-sm: 6px;
+    --radius: 12px;              /* Card corner radius */
+    --radius-sm: 6px;            /* Input/button corner radius */
     --radius-full: 9999px;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 12px 30px -5px rgba(0, 0, 0, 0.09), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
@@ -195,10 +199,6 @@ input[type="number"].qty-no-spin::-webkit-inner-spin-button { -webkit-appearance
 .cat-select-icon { font-size: 1.1rem; margin-right: 0.45rem; pointer-events: none; }
 .cat-select-enhanced { border: none !important; background: transparent !important; font-weight: 700 !important; color: #065f46 !important; padding: 0.72rem 0.25rem !important; box-shadow: none !important; cursor: pointer; width: 100%; }
 .cat-select-enhanced:focus { outline: none !important; box-shadow: none !important; }
-.filter-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
-.filter-chip { background: var(--bg-light); border: 1.5px solid var(--border-color); color: var(--text-dark); padding: 0.4rem 1.05rem; border-radius: var(--radius-full); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: none; }
-.filter-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }
-.filter-chip.active { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-color: var(--primary); color: white; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
 
 .badge { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.04em; }
 .badge-cat { background: rgba(241, 245, 249, 0.92); color: #475569; border: 1px solid rgba(226, 232, 240, 0.8); }

@@ -1,4 +1,14 @@
-// PetToy Store - Guest Module (External JS)
+/**
+ * ============================================================================
+ * PETTOY STORE - GUEST MODULE (Guest/app.js)
+ * ============================================================================
+ * EDITING NOTES:
+ * - renderGuestNav() / initGuestPage() : Guest navigation bar & auth/cart guards
+ * - handleRegister() / handleUnifiedLogin() : Account registration & login
+ * - initProductsPage() / renderProducts() : Catalog search & category dropdown
+ * - addToCart() : Redirects unauthenticated guests to login.html
+ * ============================================================================
+ */
 window.configureCategoryApi('Guest');
 
 const renderGuestNav = () => {

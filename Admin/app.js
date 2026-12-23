@@ -1,4 +1,16 @@
-// PetToy Store - Admin & Staff Module (External JS)
+/**
+ * ============================================================================
+ * PETTOY STORE - ADMIN & STAFF MODULE (Admin/app.js)
+ * ============================================================================
+ * EDITING NOTES:
+ * - renderAdminNav() / initAdminPage() : Admin navbar + low-stock badge + customer redirect
+ * - initAdminDashboard() / openAdminChatModal() : KPIs, low-stock table & support chat
+ * - renderAdminUsers() / adminAddAdminStaff()   : admsta (Staff/Admin) vs users (Customer)
+ * - processProductImageFile() : Drag/drop/paste image compression (<=550KB Base64)
+ * - renderAdminOrders()       : Order fulfillment (Processing -> Shipped -> Delivered)
+ * - updateChart() / printSalesReport() : Monthly/yearly revenue Chart.js + print PNG
+ * ============================================================================
+ */
 window.configureCategoryApi('Admin');
 
 const getEffectiveAdminRole = () => {
