@@ -8,6 +8,7 @@ try {
     }
 
     switch ($action) {
+        // Authenticate user across admsta (Admin/Staff) or users (Customer) and issue HMAC token
         case 'login':
             $email = strtolower(trim($input['email'] ?? ''));
             $password = $input['password'] ?? '';
@@ -23,6 +24,7 @@ try {
             $storedPass = $user['password'];
             $isValid = false;
 
+            // Verify hashed password; auto-upgrade legacy plaintext passwords on first login
             if (password_verify($password, $storedPass)) {
                 $isValid = true;
             } elseif ($storedPass === $password) {
@@ -34,6 +36,7 @@ try {
             }
 
             if ($isValid) {
+                // Save PHP session and return signed token for file:// or API requests
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['account_type'] = $accountTable;
                 $_SESSION['role'] = strtolower($user['role'] ?? ($accountTable === 'admsta' ? 'staff' : 'customer'));
@@ -48,6 +51,7 @@ try {
             }
             break;
 
+        // Create a new customer account in `users` (locked to +60 and Malaysia)
         case 'register':
             $u = $input['user'] ?? [];
             $email = strtolower(trim($u['email'] ?? ''));

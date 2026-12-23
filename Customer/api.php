@@ -2,6 +2,7 @@
 define('PETTOY_SUB_API', true);
 require_once __DIR__ . '/../api.php';
 
+// Ensure the caller is logged in with a customer account (`users` table)
 function requireCustomer($pdo, $input) {
     $authUser = requireAuth($pdo, $input);
     if (($authUser['account_type'] ?? 'users') !== 'users') {
@@ -12,15 +13,18 @@ function requireCustomer($pdo, $input) {
 }
 
 try {
+    // Handle shared actions first (`getAll`, `checkAuth`, `logout`, `submitContact`)
     if (handleSharedApiAction($pdo, $action, $input)) {
         exit();
     }
 
     switch ($action) {
+        // Save customer profile edits (name, +60 phone, Malaysia address, password)
         case 'updateProfile':
             handleProfileUpdateShared($pdo, $input);
             break;
 
+        // Load saved shopping cart JSON from `users.cart`
         case 'getCart':
             $authUser = requireCustomer($pdo, $input);
             $stmt = $pdo->prepare("SELECT cart FROM users WHERE id = ?");
@@ -29,6 +33,7 @@ try {
             echo json_encode(["success" => true, "cart" => (!empty($row['cart']) ? json_decode($row['cart']) : [])]);
             break;
 
+        // Save shopping cart JSON to `users.cart`
         case 'updateCart':
             $authUser = requireCustomer($pdo, $input);
             $cartItems = is_array($input['cart'] ?? null) ? $input['cart'] : [];
@@ -37,6 +42,7 @@ try {
             echo json_encode(["success" => true]);
             break;
 
+        // Place order inside a DB transaction: lock & deduct stock, apply 10,000-pt = RM10 discount, award 1 pt/RM0.01
         case 'addOrder':
             $authUser = requireCustomer($pdo, $input);
             $o = $input['order'] ?? [];
@@ -211,6 +217,7 @@ try {
             handleContactSubmissionShared($pdo, $input);
             break;
 
+        // Customer confirms a 'Shipped' order has arrived -> sets status to 'Delivered'
         case 'confirmDelivery':
             $authUser = requireCustomer($pdo, $input);
             $orderId = intval($input['order_id'] ?? ($input['id'] ?? 0));
@@ -233,6 +240,7 @@ try {
             echo json_encode(["success" => true, "status" => "Delivered"]);
             break;
 
+        // Customer cancels a 'Processing' order -> restores product stock and reverses loyalty points
         case 'cancelOrder':
             $authUser = requireCustomer($pdo, $input);
             $orderId = intval($input['order_id'] ?? ($input['id'] ?? 0));

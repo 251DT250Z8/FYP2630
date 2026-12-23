@@ -106,6 +106,7 @@ function findAccountByEmail($pdo, $email) {
     return null;
 }
 
+// Automatically close support chats to 'Ended' if customer has not replied within 30 minutes of last staff reply
 function autoCloseStaleInquiries($pdo) {
     try {
         $pdo->exec("UPDATE inquiries
@@ -117,6 +118,7 @@ function autoCloseStaleInquiries($pdo) {
     } catch (Exception $e) {}
 }
 
+// Format Malaysian phone numbers to max 10 digits with 2-4-4 spacing (e.g. "12 3456 7890")
 function formatMyPhoneServer($raw) {
     $digits = preg_replace('/\D/', '', (string)$raw);
     $digits = substr($digits, 0, 10);
@@ -126,6 +128,7 @@ function formatMyPhoneServer($raw) {
     return substr($digits, 0, 2) . ' ' . substr($digits, 2, 4) . ' ' . substr($digits, 6);
 }
 
+// Resolve logged-in account from PHP session cookie or signed HMAC auth_token
 function getAuthenticatedUser($pdo, $input = []) {
     $sessionUid = $_SESSION['user_id'] ?? null;
     if ($sessionUid) {

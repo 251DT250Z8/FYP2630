@@ -492,6 +492,7 @@ const validateProductFields = (price, stock) => {
     return null;
 };
 
+// Compress & resize uploaded/pasted image (WebP for transparency, JPEG fallback) to stay under MySQL 1MB packet limit
 const processProductImageFile = (file, mode, fileInputEl = null) => {
     const statusEl = document.getElementById(`${mode}-prod-file-status`);
     if (!file) return;
@@ -1180,6 +1181,7 @@ window.updateChart = () => {
     setTimeout(syncSalesChartPrintImg, 150);
 };
 
+// Export Chart.js canvas as a PNG image into #salesChartPrintImg so browser print preview renders the chart
 const syncSalesChartPrintImg = () => {
     const canvas = document.getElementById('salesChart');
     if (!canvas) return;

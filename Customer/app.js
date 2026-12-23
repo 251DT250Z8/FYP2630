@@ -85,6 +85,7 @@ const renderCustomerOrderRow = (o) => {
     `;
 };
 
+// Update the Dashboard Loyalty Rewards card (10,000 pts = RM10 off) and Points History table
 const renderCustomerLoyaltyCard = (userId) => {
     const balEl = document.getElementById('loyalty-balance-display');
     if (!balEl) return;
@@ -564,6 +565,7 @@ window.initCheckoutPage = async () => {
     window.updateCheckoutSummary();
 };
 
+// Recalculate checkout total after applying 10,000-pt = RM10.00 discount blocks and preview points earned (1 pt per RM0.01)
 window.updateCheckoutSummary = () => {
     const subtotal = userCart.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (parseInt(item.quantity, 10) || 1)), 0);
     const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
