@@ -48,7 +48,7 @@ $username = 'root';
 $password = '';
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=fyp_ai;charset=utf8mb4", $username, $password);
+    $pdo = new PDO("mysql:host=$host;dbname=pettoystore;charset=utf8mb4", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     echo json_encode(["success" => false, "error" => "Connection failed: " . $e->getMessage()]);
