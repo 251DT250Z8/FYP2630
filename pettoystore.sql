@@ -2,6 +2,8 @@
 -- DATABASE EXPORT: `pettoystore` (PetToy Store)
 -- ============================================================================
 
+SET NAMES utf8mb4;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET FOREIGN_KEY_CHECKS = 0;
 
 CREATE DATABASE IF NOT EXISTS `fyp_ai` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -158,7 +160,7 @@ CREATE TABLE `orders` (
   `shipping_fee` decimal(10,2) NOT NULL DEFAULT 8.00,
   `tracking_number` varchar(100) DEFAULT NULL,
   `courier` varchar(50) DEFAULT 'J&T Express',
-  `items` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`items`)),
+  `items` longtext NOT NULL,
   `pickup_date` varchar(20) DEFAULT NULL,
   `pickup_time` varchar(50) DEFAULT NULL,
   `pickup_token` varchar(30) DEFAULT NULL,
@@ -220,7 +222,7 @@ INSERT INTO `comments` (`id`, `product_id`, `user_id`, `title`, `body`, `rating`
 ('1', '1', '3', 'Super Tough & Indestructible!', 'Our golden retriever usually destroys rubber chews in minutes, but this KONG toy has lasted for weeks! Perfect for peanut butter treats.', '5', '2026-10-18 14:20:00'),
 ('2', '5', '5', 'Great Brain Gym for Active Dogs', 'My beagle loves sliding the circular tiles to find his kibble. Keeps him focused and mentally engaged for 30 minutes straight!', '5', '2026-10-19 10:15:00'),
 ('3', '6', '6', 'My cats go wild for this wand!', 'The telescopic wand gives fantastic reach across the room and the feathers mimic real flight. Both my cats leap around chasing it.', '5', '2026-10-20 16:45:00'),
-('4', '8', '3', 'High bounce and gentle on teeth', 'Special non-abrasive felt doesn\'t grind dog teeth down like regular tennis balls. Highly visible neon felt and great bounce on grass.', '5', '2026-10-21 09:30:00');
+('4', '8', '3', 'High bounce and gentle on teeth', 'Special non-abrasive felt doesnt grind dog teeth down like regular tennis balls. Highly visible neon felt and great bounce on grass.', '5', '2026-10-21 09:30:00');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `inquiries`
@@ -270,6 +272,8 @@ CREATE TABLE `loyalty_transactions` (
   `description` varchar(255) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
+  KEY `idx_loyalty_user` (`user_id`),
+  KEY `idx_loyalty_order` (`order_id`),
   CONSTRAINT `fk_loyalty_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_loyalty_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
