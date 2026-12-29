@@ -8,7 +8,7 @@
  * - printReceipt()              : Printable order receipt with loyalty summary
  * - initCheckoutPage() / updateCheckoutSummary() / handleCheckout()
  *     -> Shipping, SST (6%), shipping fee (FREE >= RM80, else RM8),
- *        Loyalty redemption (10,000 pts = RM10 off) & earning (1 pt per RM0.01)
+ *        Loyalty redemption (100,000 pts = RM10 off) & earning (1 pt per RM0.01)
  * - initProfilePage() / handleUpdateProfile() : Locked +60 & Malaysia profile editor
  * - initCustomerSupportChat()   : Floating bottom-right chat popup + 10s live watcher
  * ============================================================================
@@ -85,16 +85,16 @@ const renderCustomerOrderRow = (o) => {
     `;
 };
 
-// Update the Dashboard Loyalty Rewards card (10,000 pts = RM10 off) and Points History table
+// Update the Dashboard Loyalty Rewards card (100,000 pts = RM10 off) and Points History table
 const renderCustomerLoyaltyCard = (userId) => {
     const balEl = document.getElementById('loyalty-balance-display');
     if (!balEl) return;
     const u = localUsers.find(user => String(user.id) === String(userId));
     const pts = u ? (parseInt(u.loyalty_points, 10) || 0) : 0;
-    const redeemableBlocks = Math.floor(pts / 10000);
+    const redeemableBlocks = Math.floor(pts / 100000);
     const redeemableRm = redeemableBlocks * 10;
-    const modPts = pts % 10000;
-    const pct = Math.min(100, Math.round((modPts / 10000) * 100));
+    const modPts = pts % 100000;
+    const pct = Math.min(100, Math.round((modPts / 100000) * 100));
 
     balEl.textContent = `${pts.toLocaleString()} pts`;
     const voucherEl = document.getElementById('loyalty-voucher-display');
@@ -104,8 +104,8 @@ const renderCustomerLoyaltyCard = (userId) => {
     const txtEl = document.getElementById('loyalty-progress-text');
     if (txtEl) {
         txtEl.textContent = redeemableBlocks > 0
-            ? `🎉 You have ${redeemableBlocks} × RM10.00 reward(s) ready! (${modPts.toLocaleString()} / 10,000 pts toward next RM10.00)`
-            : `${modPts.toLocaleString()} / 10,000 pts toward your next RM10.00 reward`;
+            ? `🎉 You have ${redeemableBlocks} × RM10.00 reward(s) ready! (${modPts.toLocaleString()} / 100,000 pts toward next RM10.00)`
+            : `${modPts.toLocaleString()} / 100,000 pts toward your next RM10.00 reward`;
     }
 
     const histTbody = document.getElementById('loyalty-history-tbody');
@@ -548,10 +548,10 @@ window.initCheckoutPage = async () => {
 
     const redeemSel = document.getElementById('checkout-redeem-blocks');
     if (redeemSel) {
-        const maxBlocks = Math.min(Math.floor(availPts / 10000), Math.floor(grossTotal / 10));
+        const maxBlocks = Math.min(Math.floor(availPts / 100000), Math.floor(grossTotal / 10));
         let opts = '<option value="0">Do not redeem (0 pts)</option>';
         for (let b = 1; b <= maxBlocks; b++) {
-            const ptsCost = b * 10000;
+            const ptsCost = b * 100000;
             const rmOff = (b * 10).toFixed(2);
             opts += `<option value="${b}">Redeem ${ptsCost.toLocaleString()} pts (-RM${rmOff})</option>`;
         }
@@ -565,7 +565,7 @@ window.initCheckoutPage = async () => {
     window.updateCheckoutSummary();
 };
 
-// Recalculate checkout total after applying 10,000-pt = RM10.00 discount blocks and preview points earned (1 pt per RM0.01)
+// Recalculate checkout total after applying 100,000-pt = RM10.00 discount blocks and preview points earned (1 pt per RM0.01)
 window.updateCheckoutSummary = () => {
     const subtotal = userCart.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (parseInt(item.quantity, 10) || 1)), 0);
     const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
@@ -642,7 +642,7 @@ window.handleCheckout = async (event) => {
         const subtotal = userCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
         const shippingFee = subtotal >= 80 ? 0.00 : 8.00;
         const redeemBlocks = parseInt(document.getElementById('checkout-redeem-blocks')?.value || '0', 10) || 0;
-        const pointsRedeemed = Math.max(0, redeemBlocks * 10000);
+        const pointsRedeemed = Math.max(0, redeemBlocks * 100000);
         const finalTotal = Math.max(0, subtotal + (subtotal * 0.06) + shippingFee - (redeemBlocks * 10));
         const trackingNumber = `JT-MY-${Math.floor(10000000 + Math.random() * 90000000)}`;
 

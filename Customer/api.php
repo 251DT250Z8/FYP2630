@@ -42,7 +42,7 @@ try {
             echo json_encode(["success" => true]);
             break;
 
-        // Place order inside a DB transaction: lock & deduct stock, apply 10,000-pt = RM10 discount, award 1 pt/RM0.01
+        // Place order inside a DB transaction: lock & deduct stock, apply 100,000-pt = RM10 discount, award 1 pt/RM0.01
         case 'addOrder':
             $authUser = requireCustomer($pdo, $input);
             $o = $input['order'] ?? [];
@@ -107,17 +107,17 @@ try {
                 $shippingFee = $subtotal >= 80.0 ? 0.00 : 8.00;
                 $grossTotal = round($subtotal + ($subtotal * 0.06) + $shippingFee, 2);
 
-                // Loyalty points redemption (10,000 pts = RM10.00 off) & earning (1 pt per RM0.01 spent)
+                // Loyalty points redemption (100,000 pts = RM10.00 off) & earning (1 pt per RM0.01 spent)
                 $uLockStmt = $pdo->prepare("SELECT loyalty_points FROM users WHERE id = ? FOR UPDATE");
                 $uLockStmt->execute([$authUser['id']]);
                 $availPoints = max(0, intval($uLockStmt->fetchColumn() ?: 0));
 
-                $requestedBlocks = max(0, intdiv(intval($o['points_redeemed'] ?? 0), 10000));
-                $maxBlocksByBalance = intdiv($availPoints, 10000);
+                $requestedBlocks = max(0, intdiv(intval($o['points_redeemed'] ?? 0), 100000));
+                $maxBlocksByBalance = intdiv($availPoints, 100000);
                 $maxBlocksByTotal = (int)floor($grossTotal / 10.0);
                 $appliedBlocks = min($requestedBlocks, $maxBlocksByBalance, $maxBlocksByTotal);
 
-                $pointsRedeemed = $appliedBlocks * 10000;
+                $pointsRedeemed = $appliedBlocks * 100000;
                 $pointsDiscount = round($appliedBlocks * 10.00, 2);
                 $finalTotal = max(0.00, round($grossTotal - $pointsDiscount, 2));
                 $pointsEarned = (int)round($finalTotal * 100);
