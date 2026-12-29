@@ -1,7 +1,5 @@
 -- ============================================================================
--- DATABASE EXPORT: `fyp_ai` (PetToy Store Malaysia)
--- Fully Normalized Relational Schema & Seed Data for phpMyAdmin
--- Generated: 2026-11-09 07:54:39
+-- DATABASE EXPORT: `pettoystore` (PetToy Store)
 -- ============================================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -112,29 +110,29 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `products`
-INSERT INTO `products` (`id`, `name`, `price`, `stock`, `category_id`, `description`, `image`, `created_at`, `updated_at`) VALUES
-('1', 'Ultra-Durable Rubber KONG Chew', '45.00', '18', '1', 'Heavy-duty puncture-resistant natural rubber treat-dispensing chew toy. Perfect for strong chewers.', 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-22 13:01:54'),
-('2', 'Dental Ridge Teething Bone', '28.00', '24', '1', 'Textured dental bristles and massage nubs clean teeth and soothe gums while dogs chew.', 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('3', 'Braided Cotton Rope Tug (3-Knot)', '22.00', '35', '5', '100% natural braided cotton fibers provide gentle flossing action during interactive tug games.', 'https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('4', 'Squeaky Plush Duck with Crinkle Wings', '32.00', '15', '2', 'Double-stitched reinforced seams with internal squeaker and noisy crinkle paper lining.', 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('5', 'Interactive Treat Maze Puzzle Board', '58.00', '12', '3', 'Level 2 mental stimulation puzzle with slide blocks and spinning discs for treat hunting.', 'https://images.unsplash.com/photo-1520302630591-fd1c66edc19d?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('6', 'Telescopic Feather Wand with Bell', '24.00', '40', '4', 'Extendable carbon-fiber cat wand featuring natural bird feathers and acoustic jingle bell.', 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('7', 'Catnip-Infused Kick Stick Plush', '19.50', '45', '4', 'Stuffed with 100% organic Canadian catnip and crinkle filling for active bunny-kicking fun.', 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('8', 'High-Bounce Felt Tennis Balls (3-Pack)', '18.00', '60', '5', 'Non-abrasive pet-safe felt covering protects tooth enamel during intense fetch sessions.', 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('9', 'Soft-Edge Aerobic Fetch Flyer Disc', '35.00', '20', '5', 'Flexible buoyant rubber disc that flies stable and floats easily in water pools and lakes.', 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('10', 'Snuffle Foraging Mat for Dogs', '49.00', '16', '3', 'Multi-layer polar fleece mat encouraging natural scent tracking, slowing down fast eaters.', 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('11', 'Smart Electronic Laser Tumbler Ball', '52.00', '22', '3', 'USB rechargeable 360-degree self-rolling sphere with randomized LED red dot pattern.', 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('12', 'TPR Spiky Dental Treat Ball', '26.00', '30', '1', 'Elastic thermoplastic rubber ball with treat-gripping grooves for dental cleaning.', 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('13', 'Collapsible 3-Way Cat Play Tunnel', '38.00', '14', '4', 'Spacious peek-a-boo crinkle tunnel with hanging fuzzy ball, folds flat for storage.', 'https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('14', 'Natural Apple Wood Small Pet Chews', '16.00', '50', '1', 'Sun-dried organic apple wood twigs and loofah slices to prevent rodent incisor overgrowth.', 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('15', 'Silent Bearing Exercise Wheel (20cm)', '42.00', '15', '3', 'Ultra-quiet dual ball-bearing running wheel for hamsters, gerbils, and small critters.', 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('16', 'Squeaky Plush Hedgehog Buddy', '29.00', '25', '2', 'Ultra-soft faux-fur squeaker hedgehog with double-lined ripstop mesh backing.', 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('17', 'Suction Window Spring Teaser Mouse', '21.00', '30', '4', 'Heavy-duty suction base anchors to windows or tiles with a bouncing plush mouse lure.', 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('18', 'Extreme Chewer Textured Antler Replica', '39.00', '18', '1', 'Real deer antler replica made of safe food-grade nylon that never splinters or cracks.', 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('19', 'Interactive Wobble Treat Dispenser', '34.00', '28', '3', 'Weighted balance tumbler wobbles and rocks unpredictably, dropping treats as pets paw it.', 'https://images.unsplash.com/photo-1520302630591-fd1c66edc19d?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('20', 'Glow-in-the-Dark Twilight Fetch Ball', '25.00', '32', '5', 'High-visibility luminescent rubber charges under light for night-time park fetch games.', 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('21', 'Multi-Squeaker Canvas Octopus', '36.00', '20', '2', 'No-stuffing plush with 8 flexible squeaking tentacles that withstand vigorous thrashing.', 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('22', 'Sisal Scratching Post with Spring Pompom', '48.00', '12', '4', 'Solid wood base wrapped in natural sisal scratching rope with a bouncy swatting pompom.', 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&auto=format&fit=crop&q=80', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
+INSERT INTO `products` (`id`, `name`, `price`, `stock`, `category_id`, `description`, `created_at`, `updated_at`) VALUES
+('1', 'Ultra-Durable Rubber KONG Chew', '45.00', '18', '1', 'Heavy-duty puncture-resistant natural rubber treat-dispensing chew toy. Perfect for strong chewers.', '2026-10-21 11:26:59', '2026-10-22 13:01:54'),
+('2', 'Dental Ridge Teething Bone', '28.00', '24', '1', 'Textured dental bristles and massage nubs clean teeth and soothe gums while dogs chew.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('3', 'Braided Cotton Rope Tug (3-Knot)', '22.00', '35', '5', '100% natural braided cotton fibers provide gentle flossing action during interactive tug games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('4', 'Squeaky Plush Duck with Crinkle Wings', '32.00', '15', '2', 'Double-stitched reinforced seams with internal squeaker and noisy crinkle paper lining.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('5', 'Interactive Treat Maze Puzzle Board', '58.00', '12', '3', 'Level 2 mental stimulation puzzle with slide blocks and spinning discs for treat hunting.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('6', 'Telescopic Feather Wand with Bell', '24.00', '40', '4', 'Extendable carbon-fiber cat wand featuring natural bird feathers and acoustic jingle bell.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('7', 'Catnip-Infused Kick Stick Plush', '19.50', '45', '4', 'Stuffed with 100% organic Canadian catnip and crinkle filling for active bunny-kicking fun.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('8', 'High-Bounce Felt Tennis Balls (3-Pack)', '18.00', '60', '5', 'Non-abrasive pet-safe felt covering protects tooth enamel during intense fetch sessions.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('9', 'Soft-Edge Aerobic Fetch Flyer Disc', '35.00', '20', '5', 'Flexible buoyant rubber disc that flies stable and floats easily in water pools and lakes.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('10', 'Snuffle Foraging Mat for Dogs', '49.00', '16', '3', 'Multi-layer polar fleece mat encouraging natural scent tracking, slowing down fast eaters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('11', 'Smart Electronic Laser Tumbler Ball', '52.00', '22', '3', 'USB rechargeable 360-degree self-rolling sphere with randomized LED red dot pattern.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('12', 'TPR Spiky Dental Treat Ball', '26.00', '30', '1', 'Elastic thermoplastic rubber ball with treat-gripping grooves for dental cleaning.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('13', 'Collapsible 3-Way Cat Play Tunnel', '38.00', '14', '4', 'Spacious peek-a-boo crinkle tunnel with hanging fuzzy ball, folds flat for storage.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('14', 'Natural Apple Wood Small Pet Chews', '16.00', '50', '1', 'Sun-dried organic apple wood twigs and loofah slices to prevent rodent incisor overgrowth.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('15', 'Silent Bearing Exercise Wheel (20cm)', '42.00', '15', '3', 'Ultra-quiet dual ball-bearing running wheel for hamsters, gerbils, and small critters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('16', 'Squeaky Plush Hedgehog Buddy', '29.00', '25', '2', 'Ultra-soft faux-fur squeaker hedgehog with double-lined ripstop mesh backing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('17', 'Suction Window Spring Teaser Mouse', '21.00', '30', '4', 'Heavy-duty suction base anchors to windows or tiles with a bouncing plush mouse lure.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('18', 'Extreme Chewer Textured Antler Replica', '39.00', '18', '1', 'Real deer antler replica made of safe food-grade nylon that never splinters or cracks.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('19', 'Interactive Wobble Treat Dispenser', '34.00', '28', '3', 'Weighted balance tumbler wobbles and rocks unpredictably, dropping treats as pets paw it.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('20', 'Glow-in-the-Dark Twilight Fetch Ball', '25.00', '32', '5', 'High-visibility luminescent rubber charges under light for night-time park fetch games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('21', 'Multi-Squeaker Canvas Octopus', '36.00', '20', '2', 'No-stuffing plush with 8 flexible squeaking tentacles that withstand vigorous thrashing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('22', 'Sisal Scratching Post with Spring Pompom', '48.00', '12', '4', 'Solid wood base wrapped in natural sisal scratching rope with a bouncy swatting pompom.', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `orders`
@@ -263,6 +261,7 @@ CREATE TABLE `inquiry_messages` (
 -- ----------------------------------------------------------------------------
 -- Table structure for `loyalty_transactions`
 -- ----------------------------------------------------------------------------
+DROP TABLE IF EXISTS `loyalty_transactions`;
 CREATE TABLE `loyalty_transactions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
