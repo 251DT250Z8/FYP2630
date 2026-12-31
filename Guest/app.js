@@ -406,7 +406,7 @@ window.renderCart = () => {
     if (document.getElementById('cart-shipping')) {
         if (subtotal === 0) document.getElementById('cart-shipping').innerText = 'RM0.00';
         else if (subtotal >= 150) document.getElementById('cart-shipping').innerHTML = '<span style="color:#059669; font-weight:700;">FREE (Orders RM150+)</span>';
-        else document.getElementById('cart-shipping').innerText = 'RM6.50 (Flat Rate)';
+        else document.getElementById('cart-shipping').innerText = 'RM6.50';
     }
     if (document.getElementById('cart-total')) document.getElementById('cart-total').innerText = `RM${finalTotal.toFixed(2)}`;
 
@@ -458,7 +458,7 @@ window.initCheckoutPage = () => {
     const total = subtotal + tax + shippingFee;
 
     if (document.getElementById('checkout-subtotal-display')) document.getElementById('checkout-subtotal-display').innerText = `RM${subtotal.toFixed(2)}`;
-    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM150+)' : 'RM6.50 (Flat Rate)';
+    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM150+)' : 'RM6.50';
     if (document.getElementById('checkout-tax-display')) document.getElementById('checkout-tax-display').innerText = `RM${tax.toFixed(2)}`;
     if (document.getElementById('checkout-total-display')) document.getElementById('checkout-total-display').innerText = `RM${total.toFixed(2)}`;
 };
