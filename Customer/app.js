@@ -7,7 +7,7 @@
  * - initCustomerDashboard()     : Customer orders table (Track / Cancel / Delivered / Receipt)
  * - printReceipt()              : Printable order receipt with loyalty summary
  * - initCheckoutPage() / updateCheckoutSummary() / handleCheckout()
- *     -> Shipping, SST (6%), shipping fee (FREE >= RM80, else RM8),
+ *     -> Shipping, SST (6%), shipping fee (FREE >= RM150, else RM6.50),
  *        Loyalty redemption (100,000 pts = RM10 off) & earning (1 pt per RM0.01)
  * - initProfilePage() / handleUpdateProfile() : Locked +60 & Malaysia profile editor
  * - initCustomerSupportChat()   : Floating bottom-right chat popup + 10s live watcher
@@ -287,13 +287,13 @@ window.printReceipt = (orderId) => {
             return `<tr><td><strong>${escapeHtml(it.name || 'Toy #' + it.id)}</strong><div style="font-size:12px;color:#64748b;">Qty: ${qty} × RM${price.toFixed(2)}</div></td><td style="text-align:right;font-weight:600;">RM${itemSub.toFixed(2)}</td></tr>`;
         }).join('');
     } else {
-        const inferredShip = knownShipping !== null ? knownShipping : (o.total >= 80 * 1.06 ? 0.00 : 8.00);
+        const inferredShip = knownShipping !== null ? knownShipping : (o.total >= 150 * 1.06 ? 0.00 : 6.50);
         subtotalSum = Math.max(0, (o.total - inferredShip) / 1.06);
         receiptItemsRows = `<tr><td>PetToy Store Play & Interactive Toys</td><td style="text-align:right;">RM${subtotalSum.toFixed(2)}</td></tr>`;
     }
 
     const tax = subtotalSum * 0.06;
-    const shippingFee = knownShipping !== null ? knownShipping : (subtotalSum >= 80 ? 0.00 : 8.00);
+    const shippingFee = knownShipping !== null ? knownShipping : (subtotalSum >= 150 ? 0.00 : 6.50);
 
     printWin.document.write(`
         <!DOCTYPE html><html><head><title>Receipt - PetToy Store Order #${o.id}</title>
@@ -462,27 +462,27 @@ window.renderCart = () => {
     }
     container.innerHTML = html;
 
-    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const shippingFee = subtotal >= 150 ? 0.00 : (subtotal > 0 ? 6.50 : 0.00);
     const tax = subtotal * 0.06;
     const finalTotal = subtotal + tax + shippingFee;
 
     const bannerEl = document.getElementById('cart-delivery-banner');
     if (bannerEl) {
         if (subtotal === 0) bannerEl.style.display = 'none';
-        else if (subtotal >= 80) {
+        else if (subtotal >= 150) {
             bannerEl.style.display = 'block';
             bannerEl.innerHTML = `<div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.75rem 1rem; color: #065f46; font-size: 0.9rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;"><div><span style="font-size: 1.25rem;">🎉</span> <strong>FREE Nationwide Delivery Unlocked!</strong></div><div class="free-shipping-progress" style="width: 140px; margin: 0;"><div class="free-shipping-bar" style="width: 100%;"></div></div></div>`;
         } else {
-            const remaining = (80 - subtotal).toFixed(2);
-            const percent = Math.min(100, Math.round((subtotal / 80) * 100));
+            const remaining = (150 - subtotal).toFixed(2);
+            const percent = Math.min(100, Math.round((subtotal / 150) * 100));
             bannerEl.style.display = 'block';
-            bannerEl.innerHTML = `<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; color: #1e40af; font-size: 0.9rem;"><div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;"><div>🚚 Add <strong>RM${remaining}</strong> more for <strong>FREE Nationwide Delivery</strong>!</div><strong>RM${subtotal.toFixed(2)} / RM80.00</strong></div><div class="free-shipping-progress"><div class="free-shipping-bar" style="width: ${percent}%;"></div></div></div>`;
+            bannerEl.innerHTML = `<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; color: #1e40af; font-size: 0.9rem;"><div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;"><div>🚚 Add <strong>RM${remaining}</strong> more for <strong>FREE Nationwide Delivery</strong>!</div><strong>RM${subtotal.toFixed(2)} / RM150.00</strong></div><div class="free-shipping-progress"><div class="free-shipping-bar" style="width: ${percent}%;"></div></div></div>`;
         }
     }
 
     if (document.getElementById('cart-subtotal')) document.getElementById('cart-subtotal').innerText = `RM${subtotal.toFixed(2)}`;
     if (document.getElementById('cart-tax')) document.getElementById('cart-tax').innerText = `RM${tax.toFixed(2)}`;
-    if (document.getElementById('cart-shipping')) document.getElementById('cart-shipping').innerHTML = subtotal === 0 ? 'RM0.00' : (subtotal >= 80 ? '<span style="color:#059669; font-weight:700;">FREE (Orders RM80+)</span>' : 'RM8.00 (Flat Rate)');
+    if (document.getElementById('cart-shipping')) document.getElementById('cart-shipping').innerHTML = subtotal === 0 ? 'RM0.00' : (subtotal >= 150 ? '<span style="color:#059669; font-weight:700;">FREE (Orders RM150+)</span>' : 'RM6.50 (Flat Rate)');
     if (document.getElementById('cart-total')) document.getElementById('cart-total').innerText = `RM${finalTotal.toFixed(2)}`;
 
     const hasStockIssue = localProducts.length > 0 && userCart.some(item => {
@@ -538,7 +538,7 @@ window.initCheckoutPage = async () => {
     });
     await syncCartToDB();
 
-    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const shippingFee = subtotal >= 150 ? 0.00 : (subtotal > 0 ? 6.50 : 0.00);
     const tax = subtotal * 0.06;
     const grossTotal = subtotal + tax + shippingFee;
 
@@ -560,7 +560,7 @@ window.initCheckoutPage = async () => {
     }
 
     if (document.getElementById('checkout-subtotal-display')) document.getElementById('checkout-subtotal-display').innerText = `RM${subtotal.toFixed(2)}`;
-    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM80+)' : 'RM8.00 (Flat Rate)';
+    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM150+)' : 'RM6.50 (Flat Rate)';
     if (document.getElementById('checkout-tax-display')) document.getElementById('checkout-tax-display').innerText = `RM${tax.toFixed(2)}`;
     window.updateCheckoutSummary();
 };
@@ -568,7 +568,7 @@ window.initCheckoutPage = async () => {
 // Recalculate checkout total after applying 100,000-pt = RM10.00 discount blocks and preview points earned (1 pt per RM0.01)
 window.updateCheckoutSummary = () => {
     const subtotal = userCart.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (parseInt(item.quantity, 10) || 1)), 0);
-    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const shippingFee = subtotal >= 150 ? 0.00 : (subtotal > 0 ? 6.50 : 0.00);
     const tax = subtotal * 0.06;
     const grossTotal = subtotal + tax + shippingFee;
 
@@ -640,7 +640,7 @@ window.handleCheckout = async (event) => {
         }
 
         const subtotal = userCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const shippingFee = subtotal >= 80 ? 0.00 : 8.00;
+        const shippingFee = subtotal >= 150 ? 0.00 : 6.50;
         const redeemBlocks = parseInt(document.getElementById('checkout-redeem-blocks')?.value || '0', 10) || 0;
         const pointsRedeemed = Math.max(0, redeemBlocks * 100000);
         const finalTotal = Math.max(0, subtotal + (subtotal * 0.06) + shippingFee - (redeemBlocks * 10));

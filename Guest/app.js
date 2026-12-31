@@ -366,7 +366,7 @@ window.renderCart = () => {
     }
     container.innerHTML = html;
 
-    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const shippingFee = subtotal >= 150 ? 0.00 : (subtotal > 0 ? 6.50 : 0.00);
     const tax = subtotal * 0.06;
     const finalTotal = subtotal + tax + shippingFee;
 
@@ -374,7 +374,7 @@ window.renderCart = () => {
     if (bannerEl) {
         if (subtotal === 0) {
             bannerEl.style.display = 'none';
-        } else if (subtotal >= 80) {
+        } else if (subtotal >= 150) {
             bannerEl.style.display = 'block';
             bannerEl.innerHTML = `
                 <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.75rem 1rem; color: #065f46; font-size: 0.9rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
@@ -387,14 +387,14 @@ window.renderCart = () => {
                     </div>
                 </div>`;
         } else {
-            const remaining = (80 - subtotal).toFixed(2);
-            const percent = Math.min(100, Math.round((subtotal / 80) * 100));
+            const remaining = (150 - subtotal).toFixed(2);
+            const percent = Math.min(100, Math.round((subtotal / 150) * 100));
             bannerEl.style.display = 'block';
             bannerEl.innerHTML = `
                 <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; color: #1e40af; font-size: 0.9rem;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem; flex-wrap: wrap; gap: 0.5rem;">
                         <div>🚚 Add <strong>RM${remaining}</strong> more to qualify for <strong>FREE Nationwide Delivery</strong>!</div>
-                        <span style="font-weight: 700; font-size: 0.85rem;">RM${subtotal.toFixed(2)} / RM80.00</span>
+                        <span style="font-weight: 700; font-size: 0.85rem;">RM${subtotal.toFixed(2)} / RM150.00</span>
                     </div>
                     <div class="free-shipping-progress"><div class="free-shipping-bar" style="width: ${percent}%;"></div></div>
                 </div>`;
@@ -405,8 +405,8 @@ window.renderCart = () => {
     if (document.getElementById('cart-tax')) document.getElementById('cart-tax').innerText = `RM${tax.toFixed(2)}`;
     if (document.getElementById('cart-shipping')) {
         if (subtotal === 0) document.getElementById('cart-shipping').innerText = 'RM0.00';
-        else if (subtotal >= 80) document.getElementById('cart-shipping').innerHTML = '<span style="color:#059669; font-weight:700;">FREE (Orders RM80+)</span>';
-        else document.getElementById('cart-shipping').innerText = 'RM8.00 (Flat Rate)';
+        else if (subtotal >= 150) document.getElementById('cart-shipping').innerHTML = '<span style="color:#059669; font-weight:700;">FREE (Orders RM150+)</span>';
+        else document.getElementById('cart-shipping').innerText = 'RM6.50 (Flat Rate)';
     }
     if (document.getElementById('cart-total')) document.getElementById('cart-total').innerText = `RM${finalTotal.toFixed(2)}`;
 
@@ -453,12 +453,12 @@ window.initCheckoutPage = () => {
         subtotal += (i.price || 0) * i.quantity;
     });
 
-    const shippingFee = subtotal >= 80 ? 0.00 : (subtotal > 0 ? 8.00 : 0.00);
+    const shippingFee = subtotal >= 150 ? 0.00 : (subtotal > 0 ? 6.50 : 0.00);
     const tax = subtotal * 0.06;
     const total = subtotal + tax + shippingFee;
 
     if (document.getElementById('checkout-subtotal-display')) document.getElementById('checkout-subtotal-display').innerText = `RM${subtotal.toFixed(2)}`;
-    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM80+)' : 'RM8.00 (Flat Rate)';
+    if (document.getElementById('checkout-shipping-display')) document.getElementById('checkout-shipping-display').innerText = shippingFee === 0 ? 'FREE (Orders RM150+)' : 'RM6.50 (Flat Rate)';
     if (document.getElementById('checkout-tax-display')) document.getElementById('checkout-tax-display').innerText = `RM${tax.toFixed(2)}`;
     if (document.getElementById('checkout-total-display')) document.getElementById('checkout-total-display').innerText = `RM${total.toFixed(2)}`;
 };

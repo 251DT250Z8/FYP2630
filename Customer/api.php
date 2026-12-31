@@ -104,7 +104,7 @@ try {
                     $decStmt->execute([$qty, $prodId]);
                 }
 
-                $shippingFee = $subtotal >= 80.0 ? 0.00 : 8.00;
+                $shippingFee = $subtotal >= 150.0 ? 0.00 : 6.50;
                 $grossTotal = round($subtotal + ($subtotal * 0.06) + $shippingFee, 2);
 
                 // Loyalty points redemption (100,000 pts = RM10.00 off) & earning (1 pt per RM0.01 spent)

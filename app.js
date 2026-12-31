@@ -314,7 +314,7 @@ const fetchStoreData = async ({ fetchCart = false } = {}) => {
             const subtotal = items.reduce((sum, it) => sum + ((parseFloat(it.price) || 0) * (parseInt(it.quantity, 10) || 1)), 0);
             const fee = o.shipping_fee !== undefined && o.shipping_fee !== null
                 ? parseFloat(o.shipping_fee)
-                : (subtotal >= 80 ? 0.00 : 8.00);
+                : (subtotal >= 150 ? 0.00 : 6.50);
             return {
                 ...o,
                 id: String(o.id),

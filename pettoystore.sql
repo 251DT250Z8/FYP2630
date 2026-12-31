@@ -6,8 +6,8 @@ SET NAMES utf8mb4;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE DATABASE IF NOT EXISTS `fyp_ai` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `fyp_ai`;
+CREATE DATABASE IF NOT EXISTS `pettoystore` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `pettoystore`;
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `admsta` (Administrators & Staff Only)
@@ -157,7 +157,7 @@ CREATE TABLE `orders` (
   `shipping_city` varchar(100) NOT NULL,
   `shipping_state` varchar(100) NOT NULL,
   `shipping_postcode` varchar(20) NOT NULL,
-  `shipping_fee` decimal(10,2) NOT NULL DEFAULT 8.00,
+  `shipping_fee` decimal(10,2) NOT NULL DEFAULT 6.50,
   `tracking_number` varchar(100) DEFAULT NULL,
   `courier` varchar(50) DEFAULT 'J&T Express',
   `items` longtext NOT NULL,

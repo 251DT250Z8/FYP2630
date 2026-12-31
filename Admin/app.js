@@ -1051,7 +1051,7 @@ window.openOrderItemsModal = (orderId) => {
         </div>
         <div class="table-responsive" style="max-height: 230px; overflow-y: auto; margin-bottom: 1rem;"><table style="min-width: 100%;"><thead><tr><th style="width:45px;text-align:center;">Pack</th><th>Item</th><th style="text-align:center;">Qty</th><th>Price</th><th>Subtotal</th></tr></thead><tbody>${itemsTableRows}</tbody></table></div>
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-            <div><strong>Total Amount: <span style="color: var(--primary);">RM${o.total.toFixed(2)}</span></strong><div style="font-size: 0.8rem; color: var(--text-muted);">${o.shipping_fee === 0 ? '🎉 Free Nationwide Shipping' : 'Delivery Fee: RM8.00'}</div></div>
+            <div><strong>Total Amount: <span style="color: var(--primary);">RM${o.total.toFixed(2)}</span></strong><div style="font-size: 0.8rem; color: var(--text-muted);">${o.shipping_fee === 0 ? '🎉 Free Nationwide Shipping' : `Delivery Fee: RM${(parseFloat(o.shipping_fee) || 6.50).toFixed(2)}`}</div></div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <button type="button" class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="window.printReceipt('${o.id}')">🖨️ Packing Slip</button>
                 <button type="button" class="btn" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="window.saveOrderDispatch('${o.id}', 'Shipped')">🚚 Save & Dispatch</button>
