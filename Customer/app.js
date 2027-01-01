@@ -85,7 +85,7 @@ const renderCustomerOrderRow = (o) => {
     `;
 };
 
-// Update the Dashboard Loyalty Rewards card (100,000 pts = RM10 off) and Points History table
+// Update the Dashboard Loyalty Rewards card (100,000 pts = RM10 off, limitless, no expiry) and Points History table
 const renderCustomerLoyaltyCard = (userId) => {
     const balEl = document.getElementById('loyalty-balance-display');
     if (!balEl) return;
@@ -93,24 +93,21 @@ const renderCustomerLoyaltyCard = (userId) => {
     const pts = u ? (parseInt(u.loyalty_points, 10) || 0) : 0;
     const redeemableBlocks = Math.floor(pts / 100000);
     const redeemableRm = redeemableBlocks * 10;
-    const modPts = pts % 100000;
-    const pct = Math.min(100, Math.round((modPts / 100000) * 100));
+
+    const myTx = localLoyaltyTransactions.filter(t => String(t.user_id) === String(userId));
+    const earnedFromTx = myTx.reduce((sum, t) => sum + (t.points_change > 0 ? t.points_change : 0), 0);
+    const totalEarned = Math.max(pts, earnedFromTx);
 
     balEl.textContent = `${pts.toLocaleString()} pts`;
     const voucherEl = document.getElementById('loyalty-voucher-display');
     if (voucherEl) voucherEl.textContent = `(RM${redeemableRm.toFixed(2)} redeemable · ${redeemableBlocks} × RM10 off)`;
-    const barEl = document.getElementById('loyalty-progress-bar');
-    if (barEl) barEl.style.width = `${redeemableBlocks > 0 && modPts === 0 ? 100 : pct}%`;
-    const txtEl = document.getElementById('loyalty-progress-text');
-    if (txtEl) {
-        txtEl.textContent = redeemableBlocks > 0
-            ? `🎉 You have ${redeemableBlocks} × RM10.00 reward(s) ready! (${modPts.toLocaleString()} / 100,000 pts toward next RM10.00)`
-            : `${modPts.toLocaleString()} / 100,000 pts toward your next RM10.00 reward`;
+    const earnedEl = document.getElementById('loyalty-earned-summary');
+    if (earnedEl) {
+        earnedEl.textContent = `Total Earned: ${totalEarned.toLocaleString()} pts · Limitless earning with no expiry date.`;
     }
 
     const histTbody = document.getElementById('loyalty-history-tbody');
     if (histTbody) {
-        const myTx = localLoyaltyTransactions.filter(t => String(t.user_id) === String(userId));
         if (myTx.length === 0) {
             histTbody.innerHTML = '<tr><td colspan="3" class="text-center" style="color:var(--text-muted); padding: 1rem;">No points activity yet. Place an order to start earning!</td></tr>';
         } else {
