@@ -36,10 +36,9 @@ CREATE TABLE `admsta` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `admsta`
-INSERT INTO `admsta` (`id`, `email`, `password`, `role`, `firstName`, `lastName`, `phoneExt`, `phone`, `add1`, `city`, `state`, `zip`, `country`, `created_at`, `updated_at`) VALUES
-('1', 'admin@reptilestore.com', '$2y$10$gHBSqmg.6c1sGwjGT/o80eCkCE.IM4OIfiO4FrPfMo7BJ1WZxsRZW', 'admin', 'Store', 'Admin', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('2', 'staff@reptilestore.com', '$2y$10$dLzrzFULklLkymmFmR5bqOQXmpTCn3MaDruTJ9BUB4c3DXsUOsyAS', 'staff', 'PetToy', 'Staff', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-11-09 14:53:28'),
-('4', 'admin@system.com', '$2y$10$bT7DOhfMZNgYkWFhk0bVXeiWW8ZjL0buDldtkbRyn0dqzoz2jlwQO', 'admin', 'Admin', '', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
+INSERT INTO `admsta` (`email`, `password`, `role`, `firstName`, `lastName`, `phoneExt`, `phone`, `add1`, `city`, `state`, `zip`, `country`, `created_at`, `updated_at`) VALUES
+('staff@system.com', 'staff123', 'staff', 'PetToy', 'Staff', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-11-09 14:53:28'),
+('admin@system.com', 'admin123', 'admin', 'Admin', '', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `users` (Customers Only)
@@ -68,10 +67,8 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `users`
-INSERT INTO `users` (`id`, `email`, `password`, `role`, `firstName`, `lastName`, `phoneExt`, `phone`, `add1`, `city`, `state`, `zip`, `country`, `created_at`, `updated_at`, `cart`) VALUES
-('3', 'customer@reptilestore.com', '$2y$10$6cFiVLxZWjVIDP/S6xsJ6ukPbbsLWI4hrE6oAhw7zWSWtby8kaGIy', 'customer', 'PetToy', 'Shopper', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-11-09 14:53:28', NULL),
-('5', 'customer@example.com', '$2y$10$2ipqsXVp9bszJWK3IrBQ5.PN4h0cq5SW5gRL.446lCmt1H8AMNvFK', 'customer', 'Test', 'Customer', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59', NULL),
-('6', 'test@gmail.com', '$2y$10$ntEe9keSwoKfV511sWBunuvIJshLLzNu8DJmnSB1uAvIX8PeNVzly', 'customer', 'Test', '', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59', NULL);
+INSERT INTO `users` (`email`, `password`, `role`, `firstName`, `lastName`, `phoneExt`, `phone`, `add1`, `city`, `state`, `zip`, `country`, `created_at`, `updated_at`, `cart`) VALUES
+('customer@system.com', 'customer123', 'customer', 'Test', 'Customer', '+60', NULL, NULL, '', '', '', 'Malaysia', '2026-10-21 11:26:59', '2026-10-21 11:26:59', NULL);
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `categories`
@@ -85,12 +82,12 @@ CREATE TABLE `categories` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `categories`
-INSERT INTO `categories` (`id`, `name`, `description`) VALUES
-('1', 'Chew & Teething Toys', 'Durable natural rubber chews, dental teething rings, and tough nylon bones'),
-('2', 'Plush & Squeaky Toys', 'Super soft cuddle plushies, reinforced squeakers, and crinkle companions'),
-('3', 'Interactive & Puzzle Toys', 'Mental stimulation treat mazes, slow feeder puzzles, and smart tumble balls'),
-('4', 'Cat Wands & Feather Chasers', 'Telescopic teaser wands, spinning flutter toys, and catnip-infused kickers'),
-('5', 'Balls, Ropes & Fetch Toys', 'Heavy-duty cotton tug ropes, bouncy rubber tennis balls, and outdoor flying discs');
+INSERT INTO `categories` (`name`, `description`) VALUES
+('Chew & Teething Toys', 'Durable natural rubber chews, dental teething rings, and tough nylon bones'),
+('Plush & Squeaky Toys', 'Super soft cuddle plushies, reinforced squeakers, and crinkle companions'),
+('Interactive & Puzzle Toys', 'Mental stimulation treat mazes, slow feeder puzzles, and smart tumble balls'),
+('Cat Wands & Feather Chasers', 'Telescopic teaser wands, spinning flutter toys, and catnip-infused kickers'),
+('Balls, Ropes & Fetch Toys', 'Heavy-duty cotton tug ropes, bouncy rubber tennis balls, and outdoor flying discs');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `products`
@@ -112,29 +109,29 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `products`
-INSERT INTO `products` (`id`, `name`, `price`, `stock`, `category_id`, `description`, `created_at`, `updated_at`) VALUES
-('1', 'Ultra-Durable Rubber KONG Chew', '45.00', '18', '1', 'Heavy-duty puncture-resistant natural rubber treat-dispensing chew toy. Perfect for strong chewers.', '2026-10-21 11:26:59', '2026-10-22 13:01:54'),
-('2', 'Dental Ridge Teething Bone', '28.00', '24', '1', 'Textured dental bristles and massage nubs clean teeth and soothe gums while dogs chew.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('3', 'Braided Cotton Rope Tug (3-Knot)', '22.00', '35', '5', '100% natural braided cotton fibers provide gentle flossing action during interactive tug games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('4', 'Squeaky Plush Duck with Crinkle Wings', '32.00', '15', '2', 'Double-stitched reinforced seams with internal squeaker and noisy crinkle paper lining.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('5', 'Interactive Treat Maze Puzzle Board', '58.00', '12', '3', 'Level 2 mental stimulation puzzle with slide blocks and spinning discs for treat hunting.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('6', 'Telescopic Feather Wand with Bell', '24.00', '40', '4', 'Extendable carbon-fiber cat wand featuring natural bird feathers and acoustic jingle bell.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('7', 'Catnip-Infused Kick Stick Plush', '19.50', '45', '4', 'Stuffed with 100% organic Canadian catnip and crinkle filling for active bunny-kicking fun.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('8', 'High-Bounce Felt Tennis Balls (3-Pack)', '18.00', '60', '5', 'Non-abrasive pet-safe felt covering protects tooth enamel during intense fetch sessions.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('9', 'Soft-Edge Aerobic Fetch Flyer Disc', '35.00', '20', '5', 'Flexible buoyant rubber disc that flies stable and floats easily in water pools and lakes.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('10', 'Snuffle Foraging Mat for Dogs', '49.00', '16', '3', 'Multi-layer polar fleece mat encouraging natural scent tracking, slowing down fast eaters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('11', 'Smart Electronic Laser Tumbler Ball', '52.00', '22', '3', 'USB rechargeable 360-degree self-rolling sphere with randomized LED red dot pattern.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('12', 'TPR Spiky Dental Treat Ball', '26.00', '30', '1', 'Elastic thermoplastic rubber ball with treat-gripping grooves for dental cleaning.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('13', 'Collapsible 3-Way Cat Play Tunnel', '38.00', '14', '4', 'Spacious peek-a-boo crinkle tunnel with hanging fuzzy ball, folds flat for storage.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('14', 'Natural Apple Wood Small Pet Chews', '16.00', '50', '1', 'Sun-dried organic apple wood twigs and loofah slices to prevent rodent incisor overgrowth.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('15', 'Silent Bearing Exercise Wheel (20cm)', '42.00', '15', '3', 'Ultra-quiet dual ball-bearing running wheel for hamsters, gerbils, and small critters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('16', 'Squeaky Plush Hedgehog Buddy', '29.00', '25', '2', 'Ultra-soft faux-fur squeaker hedgehog with double-lined ripstop mesh backing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('17', 'Suction Window Spring Teaser Mouse', '21.00', '30', '4', 'Heavy-duty suction base anchors to windows or tiles with a bouncing plush mouse lure.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('18', 'Extreme Chewer Textured Antler Replica', '39.00', '18', '1', 'Real deer antler replica made of safe food-grade nylon that never splinters or cracks.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('19', 'Interactive Wobble Treat Dispenser', '34.00', '28', '3', 'Weighted balance tumbler wobbles and rocks unpredictably, dropping treats as pets paw it.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('20', 'Glow-in-the-Dark Twilight Fetch Ball', '25.00', '32', '5', 'High-visibility luminescent rubber charges under light for night-time park fetch games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('21', 'Multi-Squeaker Canvas Octopus', '36.00', '20', '2', 'No-stuffing plush with 8 flexible squeaking tentacles that withstand vigorous thrashing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
-('22', 'Sisal Scratching Post with Spring Pompom', '48.00', '12', '4', 'Solid wood base wrapped in natural sisal scratching rope with a bouncy swatting pompom.', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
+INSERT INTO `products` (`name`, `price`, `stock`, `category_id`, `description`, `created_at`, `updated_at`) VALUES
+('Ultra-Durable Rubber KONG Chew', '45.00', '18', '1', 'Heavy-duty puncture-resistant natural rubber treat-dispensing chew toy. Perfect for strong chewers.', '2026-10-21 11:26:59', '2026-10-22 13:01:54'),
+('Dental Ridge Teething Bone', '28.00', '24', '1', 'Textured dental bristles and massage nubs clean teeth and soothe gums while dogs chew.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Braided Cotton Rope Tug (3-Knot)', '22.00', '35', '5', '100% natural braided cotton fibers provide gentle flossing action during interactive tug games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Squeaky Plush Duck with Crinkle Wings', '32.00', '15', '2', 'Double-stitched reinforced seams with internal squeaker and noisy crinkle paper lining.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Interactive Treat Maze Puzzle Board', '58.00', '12', '3', 'Level 2 mental stimulation puzzle with slide blocks and spinning discs for treat hunting.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Telescopic Feather Wand with Bell', '24.00', '40', '4', 'Extendable carbon-fiber cat wand featuring natural bird feathers and acoustic jingle bell.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Catnip-Infused Kick Stick Plush', '19.50', '45', '4', 'Stuffed with 100% organic Canadian catnip and crinkle filling for active bunny-kicking fun.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('High-Bounce Felt Tennis Balls (3-Pack)', '18.00', '60', '5', 'Non-abrasive pet-safe felt covering protects tooth enamel during intense fetch sessions.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Soft-Edge Aerobic Fetch Flyer Disc', '35.00', '20', '5', 'Flexible buoyant rubber disc that flies stable and floats easily in water pools and lakes.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Snuffle Foraging Mat for Dogs', '49.00', '16', '3', 'Multi-layer polar fleece mat encouraging natural scent tracking, slowing down fast eaters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Smart Electronic Laser Tumbler Ball', '52.00', '22', '3', 'USB rechargeable 360-degree self-rolling sphere with randomized LED red dot pattern.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('TPR Spiky Dental Treat Ball', '26.00', '30', '1', 'Elastic thermoplastic rubber ball with treat-gripping grooves for dental cleaning.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Collapsible 3-Way Cat Play Tunnel', '38.00', '14', '4', 'Spacious peek-a-boo crinkle tunnel with hanging fuzzy ball, folds flat for storage.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Natural Apple Wood Small Pet Chews', '16.00', '50', '1', 'Sun-dried organic apple wood twigs and loofah slices to prevent rodent incisor overgrowth.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Silent Bearing Exercise Wheel (20cm)', '42.00', '15', '3', 'Ultra-quiet dual ball-bearing running wheel for hamsters, gerbils, and small critters.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Squeaky Plush Hedgehog Buddy', '29.00', '25', '2', 'Ultra-soft faux-fur squeaker hedgehog with double-lined ripstop mesh backing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Suction Window Spring Teaser Mouse', '21.00', '30', '4', 'Heavy-duty suction base anchors to windows or tiles with a bouncing plush mouse lure.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Extreme Chewer Textured Antler Replica', '39.00', '18', '1', 'Real deer antler replica made of safe food-grade nylon that never splinters or cracks.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Interactive Wobble Treat Dispenser', '34.00', '28', '3', 'Weighted balance tumbler wobbles and rocks unpredictably, dropping treats as pets paw it.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Glow-in-the-Dark Twilight Fetch Ball', '25.00', '32', '5', 'High-visibility luminescent rubber charges under light for night-time park fetch games.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Multi-Squeaker Canvas Octopus', '36.00', '20', '2', 'No-stuffing plush with 8 flexible squeaking tentacles that withstand vigorous thrashing.', '2026-10-21 11:26:59', '2026-10-21 11:26:59'),
+('Sisal Scratching Post with Spring Pompom', '48.00', '12', '4', 'Solid wood base wrapped in natural sisal scratching rope with a bouncy swatting pompom.', '2026-10-21 11:26:59', '2026-10-21 11:26:59');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `orders`
@@ -172,9 +169,9 @@ CREATE TABLE `orders` (
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `orders`
-INSERT INTO `orders` (`id`, `user_id`, `date`, `total`, `status`, `paymentName`, `fulfillment_type`, `shipping_name`, `shipping_phone`, `shipping_address`, `shipping_city`, `shipping_state`, `shipping_postcode`, `shipping_fee`, `tracking_number`, `courier`, `items`, `pickup_date`, `pickup_time`, `pickup_token`) VALUES
-('1', '3', '2026-10-20 11:26:59', '109.18', 'Shipped', 'Alice Tan', 'delivery', 'Alice Tan', '+60 12-345 6789', 'No. 18, Jalan Hang Tuah, Taman Melaka Raya', 'Melaka', 'Melaka', '75000', '0.00', 'JT-MY-89214710', 'J&T Express', '[{\"id\":\"1\",\"name\":\"Ultra-Durable Rubber KONG Chew\",\"price\":45,\"quantity\":1},{\"id\":\"5\",\"name\":\"Interactive Treat Maze Puzzle Board\",\"price\":58,\"quantity\":1}]', NULL, NULL, NULL),
-('2', '3', '2026-10-21 11:26:59', '89.04', 'Processing', 'Benny Wong', 'delivery', 'Benny Wong', '+60 16-789 1234', 'B-12-05, Residensi Damansara, Jalan Universiti', 'Petaling Jaya', 'Selangor', '47300', '0.00', 'JT-MY-99120341', 'J&T Express', '[{\"id\":\"4\",\"name\":\"Squeaky Plush Duck with Crinkle Wings\",\"price\":32,\"quantity\":1},{\"id\":\"6\",\"name\":\"Telescopic Feather Wand with Bell\",\"price\":24,\"quantity\":1},{\"id\":\"2\",\"name\":\"Dental Ridge Teething Bone\",\"price\":28,\"quantity\":1}]', NULL, NULL, NULL);
+INSERT INTO `orders` (`user_id`, `date`, `total`, `status`, `paymentName`, `fulfillment_type`, `shipping_name`, `shipping_phone`, `shipping_address`, `shipping_city`, `shipping_state`, `shipping_postcode`, `shipping_fee`, `tracking_number`, `courier`, `items`, `pickup_date`, `pickup_time`, `pickup_token`) VALUES
+('3', '2026-10-20 11:26:59', '109.18', 'Shipped', 'Alice Tan', 'delivery', 'Alice Tan', '+60 12-345 6789', 'No. 18, Jalan Hang Tuah, Taman Melaka Raya', 'Melaka', 'Melaka', '75000', '0.00', 'JT-MY-89214710', 'J&T Express', '[{\"id\":\"1\",\"name\":\"Ultra-Durable Rubber KONG Chew\",\"price\":45,\"quantity\":1},{\"id\":\"5\",\"name\":\"Interactive Treat Maze Puzzle Board\",\"price\":58,\"quantity\":1}]', NULL, NULL, NULL),
+('3', '2026-10-21 11:26:59', '89.04', 'Processing', 'Benny Wong', 'delivery', 'Benny Wong', '+60 16-789 1234', 'B-12-05, Residensi Damansara, Jalan Universiti', 'Petaling Jaya', 'Selangor', '47300', '0.00', 'JT-MY-99120341', 'J&T Express', '[{\"id\":\"4\",\"name\":\"Squeaky Plush Duck with Crinkle Wings\",\"price\":32,\"quantity\":1},{\"id\":\"6\",\"name\":\"Telescopic Feather Wand with Bell\",\"price\":24,\"quantity\":1},{\"id\":\"2\",\"name\":\"Dental Ridge Teething Bone\",\"price\":28,\"quantity\":1}]', NULL, NULL, NULL);
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `order_items`
@@ -192,13 +189,13 @@ CREATE TABLE `order_items` (
   KEY `idx_order_items_product` (`product_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table `order_items`
-INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `unit_price`, `subtotal`) VALUES
-('1', '1', '1', '1', '45.00', '45.00'),
-('2', '1', '5', '1', '58.00', '58.00'),
-('3', '2', '4', '1', '32.00', '32.00'),
-('4', '2', '6', '1', '24.00', '24.00'),
-('5', '2', '2', '1', '28.00', '28.00');
+-- Dumping data for table `order_items`s
+INSERT INTO `order_items` (`order_id`, `product_id`, `quantity`, `unit_price`, `subtotal`) VALUES
+('1', '1', '1', '45.00', '45.00'),
+('1', '5', '1', '58.00', '58.00'),
+('2', '4', '1', '32.00', '32.00'),
+('2', '6', '1', '24.00', '24.00'),
+('2', '2', '1', '28.00', '28.00');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `comments`
@@ -218,11 +215,11 @@ CREATE TABLE `comments` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table `comments`
-INSERT INTO `comments` (`id`, `product_id`, `user_id`, `title`, `body`, `rating`, `date`) VALUES
-('1', '1', '3', 'Super Tough & Indestructible!', 'Our golden retriever usually destroys rubber chews in minutes, but this KONG toy has lasted for weeks! Perfect for peanut butter treats.', '5', '2026-10-18 14:20:00'),
-('2', '5', '5', 'Great Brain Gym for Active Dogs', 'My beagle loves sliding the circular tiles to find his kibble. Keeps him focused and mentally engaged for 30 minutes straight!', '5', '2026-10-19 10:15:00'),
-('3', '6', '6', 'My cats go wild for this wand!', 'The telescopic wand gives fantastic reach across the room and the feathers mimic real flight. Both my cats leap around chasing it.', '5', '2026-10-20 16:45:00'),
-('4', '8', '3', 'High bounce and gentle on teeth', 'Special non-abrasive felt doesnt grind dog teeth down like regular tennis balls. Highly visible neon felt and great bounce on grass.', '5', '2026-10-21 09:30:00');
+INSERT INTO `comments` (`product_id`, `user_id`, `title`, `body`, `rating`, `date`) VALUES
+('1', '3', 'Super Tough & Indestructible!', 'Our golden retriever usually destroys rubber chews in minutes, but this KONG toy has lasted for weeks! Perfect for peanut butter treats.', '5', '2026-10-18 14:20:00'),
+('5', '5', 'Great Brain Gym for Active Dogs', 'My beagle loves sliding the circular tiles to find his kibble. Keeps him focused and mentally engaged for 30 minutes straight!', '5', '2026-10-19 10:15:00'),
+('6', '6', 'My cats go wild for this wand!', 'The telescopic wand gives fantastic reach across the room and the feathers mimic real flight. Both my cats leap around chasing it.', '5', '2026-10-20 16:45:00'),
+('8', '3', 'High bounce and gentle on teeth', 'Special non-abrasive felt doesnt grind dog teeth down like regular tennis balls. Highly visible neon felt and great bounce on grass.', '5', '2026-10-21 09:30:00');
 
 -- ----------------------------------------------------------------------------
 -- Table structure for `inquiries`
