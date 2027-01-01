@@ -85,27 +85,15 @@ const renderCustomerOrderRow = (o) => {
     `;
 };
 
-// Update the Dashboard Loyalty Rewards card (100,000 pts = RM10 off, limitless, no expiry) and Points History table
+// Update the Dashboard Loyalty Rewards card and Points History table
 const renderCustomerLoyaltyCard = (userId) => {
     const balEl = document.getElementById('loyalty-balance-display');
     if (!balEl) return;
     const u = localUsers.find(user => String(user.id) === String(userId));
     const pts = u ? (parseInt(u.loyalty_points, 10) || 0) : 0;
-    const redeemableBlocks = Math.floor(pts / 100000);
-    const redeemableRm = redeemableBlocks * 10;
+    balEl.textContent = `${pts.toLocaleString()} pts`;
 
     const myTx = localLoyaltyTransactions.filter(t => String(t.user_id) === String(userId));
-    const earnedFromTx = myTx.reduce((sum, t) => sum + (t.points_change > 0 ? t.points_change : 0), 0);
-    const totalEarned = Math.max(pts, earnedFromTx);
-
-    balEl.textContent = `${pts.toLocaleString()} pts`;
-    const voucherEl = document.getElementById('loyalty-voucher-display');
-    if (voucherEl) voucherEl.textContent = `(RM${redeemableRm.toFixed(2)} redeemable · ${redeemableBlocks} × RM10 off)`;
-    const earnedEl = document.getElementById('loyalty-earned-summary');
-    if (earnedEl) {
-        earnedEl.textContent = `Total Earned: ${totalEarned.toLocaleString()} pts · Limitless earning with no expiry date.`;
-    }
-
     const histTbody = document.getElementById('loyalty-history-tbody');
     if (histTbody) {
         if (myTx.length === 0) {
